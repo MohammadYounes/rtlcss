@@ -103,6 +103,62 @@ module.exports = [
     options: { processUrls: { atrule: true } }
   },
   {
+    should: 'Should not process parenthesized expressions in at-rules (processUrls:{atrule:true})',
+    expected: 'div{display:none;} @foo (ltr); @media screen and (ltr) { div { display: none; } }',
+    input: 'div{display:none;} @foo (ltr); @media screen and (ltr) { div { display: none; } }',
+    reversable: true,
+    options: { processUrls: { atrule: true } }
+  },
+  {
+    should: 'Should not process non-url functions ending in url in at-rules (processUrls:{atrule:true})',
+    expected: '@foo curl(ltr); @foo my-url(ltr);',
+    input: '@foo curl(ltr); @foo my-url(ltr);',
+    reversable: true,
+    options: { processUrls: { atrule: true } }
+  },
+  {
+    should: 'Should process url() arguments and leading @import string only (processUrls:{atrule:true})',
+    expected: '@import url("rtl/right.css") screen and (ltr); @import "rtl/right.css" supports(selector([dir="ltr"]));',
+    input: '@import url("ltr/left.css") screen and (ltr); @import "ltr/left.css" supports(selector([dir="ltr"]));',
+    reversable: true,
+    options: { processUrls: { atrule: true } }
+  },
+  {
+    should: 'Should process unquoted and single-quoted url() in at-rules (processUrls:{atrule:true})',
+    expected: '@import url(rtl/right.css); @import url(\'rtl/right.css\');',
+    input: '@import url(ltr/left.css); @import url(\'ltr/left.css\');',
+    reversable: true,
+    options: { processUrls: { atrule: true } }
+  },
+  {
+    should: 'Should process url() containing a closing parenthesis in a quoted string (processUrls:{atrule:true})',
+    expected: '@import url("a)/rtl/right.css");',
+    input: '@import url("a)/ltr/left.css");',
+    reversable: true,
+    options: { processUrls: { atrule: true } }
+  },
+  {
+    should: 'Should process @supports url() but not quoted strings (processUrls:{atrule:true})',
+    expected: '@supports (background: url(rtl.png)) and (content: "left") {}',
+    input: '@supports (background: url(ltr.png)) and (content: "left") {}',
+    reversable: true,
+    options: { processUrls: { atrule: true } }
+  },
+  {
+    should: 'Should process url() with whitespace and quoted namespace URLs in at-rules (processUrls:{atrule:true})',
+    expected: '@import url( "rtl/right.css" ); @namespace -svg "rtl/right.css"; @namespace svg "rtl";',
+    input: '@import url( "ltr/left.css" ); @namespace -svg "ltr/left.css"; @namespace svg "ltr";',
+    reversable: true,
+    options: { processUrls: { atrule: true } }
+  },
+  {
+    should: 'Should not process url() inside a quoted string in at-rules (processUrls:{atrule:true})',
+    expected: '@import "url(rtl).css"; @supports (content: "url(ltr.png)") {}',
+    input: '@import "url(ltr).css"; @supports (content: "url(ltr.png)") {}',
+    reversable: true,
+    options: { processUrls: { atrule: true } }
+  },
+  {
     should: 'Should respect word boundaries when processing @import url (processUrls:true,greedy:false)',
     expected: 'div{display:none;} @import url("ultr/bright.css");',
     input: 'div{display:none;} @import url("ultr/bright.css");',
