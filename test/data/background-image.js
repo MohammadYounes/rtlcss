@@ -9,6 +9,20 @@ module.exports = [
     options: { processUrls: true }
   },
   {
+    should: 'Should process string map in src() (processUrls:true)',
+    expected: 'div { background-image: src(images/rtl.png);}',
+    input: 'div { background-image: src(images/ltr.png);}',
+    reversable: true,
+    options: { processUrls: true }
+  },
+  {
+    should: 'Should not process string map in src() (processUrls:{atrule:true})',
+    expected: 'div { background-image: src(images/ltr.png);}',
+    input: 'div { background-image: src(images/ltr.png);}',
+    reversable: true,
+    options: { processUrls: { atrule: true } }
+  },
+  {
     should: 'Should not process string map in data url (processUrls:true)',
     expected: 'div { background-image: url(data:image/svg+xml;base64,ltr), url(data:image/png;base64,something/rtl);}',
     input: 'div { background-image: url(data:image/svg+xml;base64,ltr), url(data:image/png;base64,something/rtl);}',
