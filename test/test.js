@@ -61,3 +61,46 @@ for (const [key, group] of Object.entries(tests)) {
     }
   })
 }
+
+describe('# At-rule params (adversarial input):', () => {
+  // postcss rejects unclosed strings while parsing, build the at-rule directly
+  const processParams = (name, params) => {
+    const root = postcss.root().append(postcss.atRule({ name, params }))
+    return postcss([rtlcss({ processUrls: true })]).process(root, { from: undefined }).root.first.params
+  }
+  const repeat = (value, count) => value.repeat(count)
+
+  it('Should process long runs of escaped double quotes and unterminated strings in linear time', function () {
+    this.timeout(10000)
+    const started = Date.now()
+    for (const params of [
+      `"${repeat('\\"', 100000)}`,
+      `url("${repeat('\\"', 100000)}`,
+      `url(${repeat('url("', 20000)}`,
+      `${repeat('url(\\)', 20000)}`
+    ]) {
+      assert.equal(processParams('import', params), params)
+      assert.equal(processParams('foo', params), params)
+    }
+    assert.ok(Date.now() - started < 5000, 'at-rule params took too long to process')
+  })
+
+  it('Should process long runs of escaped single quotes and unterminated strings in linear time', function () {
+    this.timeout(10000)
+    const started = Date.now()
+    for (const params of [
+      `'${repeat("\\'", 100000)}`,
+      `url('${repeat("\\'", 100000)}`,
+      `url(${repeat("url('", 20000)}`,
+      `url(${repeat("\\'", 100000)}`
+    ]) {
+      assert.equal(processParams('import', params), params)
+      assert.equal(processParams('foo', params), params)
+    }
+    assert.ok(Date.now() - started < 5000, 'at-rule params took too long to process')
+  })
+
+  it('Should still flip a url() that follows adversarial input', () => {
+    assert.equal(processParams('foo', `"${repeat('\\"', 1000)}" url(ltr/left.css)`), `"${repeat('\\"', 1000)}" url(rtl/right.css)`)
+  })
+})
