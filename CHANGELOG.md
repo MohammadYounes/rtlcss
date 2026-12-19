@@ -1,5 +1,13 @@
 # RTLCSS Changelog
 
+## 4.5.0 - 19 Dec. 2026
+
+- Add support for `mask`, `mask-position` and `mask-image` (and their `-webkit-` versions). **Thanks @alialrikabi313**
+- Support `src()` and the `@font-face` `src` descriptor when `processUrls` is on. **Thanks @hamza44ahmed55**
+- Fix `var()` in `background-position` and `mask-position` being mistaken for a missing value.
+- Fix `rotate: x <angle>` being negated on every other declaration. **Thanks @tonycoder-hub**
+- Fix the config lookup on Windows, which ignored the drive of `HOMEPATH`. **Thanks @mateuscmtropical**
+
 ## 4.4.0 - 26 Nov. 2026
 
 - Add support for `inset`, `scroll-padding`, `scroll-margin`, `place-content`, `place-items` and `place-self`. **Thanks @Goldloli**
