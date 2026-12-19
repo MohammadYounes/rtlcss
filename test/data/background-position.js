@@ -108,5 +108,23 @@ module.exports = [
     expected: 'div {background-position: left 5px bottom, top 15px right;}',
     input: 'div {background-position: right 5px bottom, top 15px left;}',
     reversable: true
+  },
+  {
+    should: 'Should not mirror background-position with var',
+    expected: 'div {background-position: var(--x) 0, var(--x) var(--y);}',
+    input: 'div {background-position: var(--x) 0, var(--x) var(--y);}',
+    reversable: true
+  },
+  {
+    should: 'Should mirror background-position x when y is var',
+    expected: 'div {background-position: right 10px top var(--y), 70% var(--y);}',
+    input: 'div {background-position: 10px var(--y), 30% var(--y);}',
+    reversable: false
+  },
+  {
+    should: 'Should not mirror position-x with var',
+    expected: 'div {background-position-x:var(--x), left var(--y);}',
+    input: 'div {background-position-x:var(--x), right var(--y);}',
+    reversable: true
   }
 ]
