@@ -32,6 +32,12 @@ module.exports = [
     reversable: false
   },
   {
+    should: 'Should complement percentage horizontal position with exponent',
+    expected: 'div {background-position:75% 5e1%;}',
+    input: 'div {background-position:2.5e1% 5e1%;}',
+    reversable: false
+  },
+  {
     should: 'Should complement percentage horizontal position with calc',
     expected: 'div {background-position:calc(100% - (30% + 50px)) 75%;}',
     input: 'div {background-position:calc(30% + 50px) 75%;}',

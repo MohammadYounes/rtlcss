@@ -14,6 +14,12 @@ module.exports = [
     reversable: true
   },
   {
+    should: 'Should mirror (x-offset with exponent)',
+    expected: 'div { transform-origin:75% 5e1%; }',
+    input: 'div { transform-origin:2.5e1% 5e1%; }',
+    reversable: false
+  },
+  {
     should: 'Should mirror calc (x-offset)',
     expected: 'div { transform-origin: -moz-calc(100% - (((25%/2) * 10px))); }',
     input: 'div { transform-origin: -moz-calc(((25%/2) * 10px)); }',
