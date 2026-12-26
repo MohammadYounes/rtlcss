@@ -63,3 +63,46 @@ for (const [key, group] of Object.entries(tests)) {
     }
   })
 }
+
+describe('# Consecutive runs:', () => {
+  const run = (processor, input) => processor.process(input, { from: undefined }).css
+
+  it('Should not apply an unclosed directive to the next run', () => {
+    run(postcss([rtlcss()]), '.a { float: left /*rtl:remove*/ }')
+    assert.equal(run(postcss([rtlcss()]), '.b { float: left; }'), '.b { float: right; }')
+  })
+
+  it('Should not apply a directive from a run that failed', () => {
+    const failing = { postcssPlugin: 'failing', Declaration () { throw new Error('failed') } }
+    assert.throws(() => run(postcss([rtlcss(), failing]), '/*rtl:begin:ignore*/ .a { float: left; }'), /failed/)
+    assert.equal(run(postcss([rtlcss()]), '.b { float: left; }'), '.b { float: right; }')
+  })
+
+  it('Should not carry options set by a directive over to the next run', () => {
+    const processor = postcss([rtlcss()])
+    run(processor, '/*rtl:options:{"autoRename":true}*/ .a { color: red; }')
+    assert.equal(run(processor, '.left { color: red; }'), '.left { color: red; }')
+  })
+
+  it('Should not pair selectors from different runs (autoRenameStrict)', () => {
+    const processor = postcss([rtlcss({ autoRename: true, autoRenameStrict: true })])
+    run(processor, '.left { color: red; }')
+    assert.equal(run(processor, '.right { color: red; }'), '.right { color: red; }')
+  })
+
+  it('Should not flip the same root twice', () => {
+    const processor = postcss([rtlcss()])
+    const { root } = processor.process('.a { float: left; }', { from: undefined })
+    assert.equal(run(processor, root), '.a { float: right; }')
+  })
+
+  it('Should keep parallel runs apart', async () => {
+    const slow = { postcssPlugin: 'slow', Once: () => new Promise((resolve) => setTimeout(resolve, 5)) }
+    const processor = postcss([rtlcss(), slow])
+    const results = await Promise.all([
+      '.a { float: left /*rtl:remove*/ }',
+      '.b { float: left; }'
+    ].map((input) => processor.process(input, { from: undefined })))
+    assert.equal(results[1].css, '.b { float: right; }')
+  })
+})
