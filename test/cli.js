@@ -78,4 +78,39 @@ describe('# CLI', () => {
       })
     })
   })
+
+  describe('Exclude', () => {
+    let dir
+
+    beforeEach(() => {
+      dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rtlcss-'))
+      for (const name of ['a.css', 'a.rtl.css', 'a-ar.css']) {
+        fs.writeFileSync(path.join(dir, name), '.a { float: left; }')
+      }
+    })
+
+    // fs.rmSync needs Node 14.14
+    afterEach(() => (fs.rmSync || fs.rmdirSync)(dir, { recursive: true }))
+
+    function assertOutput (args, expected, done) {
+      const output = path.join(dir, 'dist')
+      runCommand('node', [bin, '-d', dir, output, '--silent', ...args], (err) => {
+        if (err) throw new Error(err)
+        assert.deepEqual(fs.readdirSync(output).sort(), expected)
+        done()
+      })
+    }
+
+    it('Should process every file by default', (done) => {
+      assertOutput([], ['a-ar.rtl.css', 'a.rtl.css', 'a.rtl.rtl.css'], done)
+    })
+
+    it('Should skip files having the default output extension', (done) => {
+      assertOutput(['-x'], ['a-ar.rtl.css', 'a.rtl.css'], done)
+    })
+
+    it('Should skip files having the given output extension', (done) => {
+      assertOutput(['--exclude', '--ext', '-ar.css'], ['a-ar.css', 'a.rtl-ar.css'], done)
+    })
+  })
 })

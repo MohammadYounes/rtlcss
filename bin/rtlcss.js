@@ -21,6 +21,7 @@ Option           Description
 -d,--directory   Process all *.css files from input directory (recursive).
 -e,--ext         Used with -d option to set the output files extension.
                  Default: ".rtl.css".
+-x,--exclude     Used with -d option to skip files having the output files extension.
 -s,--silent      Silent mode, no warnings or errors are printed.
 
 *If no destination is specified, output will be written to the same input folder as {source}.rtl.{ext}
@@ -32,7 +33,8 @@ const ErrorCodes = Object.freeze({
   ProcessingError: 2
 })
 
-let input, output, directory, ext, config
+let input, output, directory, exclude, config
+let ext = '.rtl.css'
 let currentErrorcode = ErrorCodes.Ok
 const args = process.argv.slice(2)
 
@@ -125,13 +127,13 @@ function walk (dir, done) {
             }
           })
         } else {
-          // process only *.css files
-          if (path.extname(file) === '.css') {
+          // process only *.css files, -x excludes those having the output extension
+          if (path.extname(file) === '.css' && !(exclude && file.endsWith(ext))) {
             // TODO: this could probably be simplified
             // compute output directory
             const relativePath = path.relative(input, file).split(path.sep)
             relativePath.pop()
-            relativePath.push(path.basename(file).replace('.css', ext || '.rtl.css'))
+            relativePath.push(path.basename(file).replace('.css', ext))
 
             // set rtl filename
             const rtlFile = path.join(output, relativePath.join(path.sep))
@@ -190,7 +192,11 @@ function main () {
         break
       case '-e':
       case '--ext':
-        ext = args.shift()
+        ext = args.shift() || ext
+        break
+      case '-x':
+      case '--exclude':
+        exclude = true
         break
       case '-s':
       case '--silent':
