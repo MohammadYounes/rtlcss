@@ -93,6 +93,13 @@ module.exports = [
     options: { processUrls: true }
   },
   {
+    should: 'Should process string map in src(): cursor (processUrls: true)',
+    expected: '.foo { cursor: src("right.cur"), src("rtl.cur"), se-resize, auto }',
+    input: '.foo { cursor: src("left.cur"), src("ltr.cur"), sw-resize, auto }',
+    reversable: true,
+    options: { processUrls: true }
+  },
+  {
     should: 'Should not process string map in data url: cursor (processUrls: true)',
     expected: '.foo { cursor: url(data:image/png;base64,ltr), url(data:image/png;base64,rtl), se-resize, auto }',
     input: '.foo { cursor: url(data:image/png;base64,ltr), url(data:image/png;base64,rtl), sw-resize, auto }',
@@ -109,6 +116,12 @@ module.exports = [
     should: 'Should mirror property value: transition-property',
     expected: '.foo { transition-property: right; }',
     input: '.foo { transition-property: left; }',
+    reversable: true
+  },
+  {
+    should: 'Should not mirror shadow y when x is a math function',
+    expected: 'div { box-shadow: clamp(1px, 2vw, 3px) 5px red; }',
+    input: 'div { box-shadow: clamp(1px, 2vw, 3px) 5px red; }',
     reversable: true
   }
 ]

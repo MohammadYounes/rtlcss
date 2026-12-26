@@ -5,6 +5,8 @@
 const assert = require('assert').strict
 const { spawn } = require('child_process')
 const fs = require('fs')
+const os = require('os')
+const path = require('path')
 const bin = require('../package.json').bin.rtlcss
 
 const configPath = './test/css/config.json'
@@ -34,5 +36,115 @@ describe('# CLI', () => {
         })
       })
     })
+  })
+
+  describe('Separate source maps', () => {
+    let dir, config, source
+
+    beforeEach(() => {
+      dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rtlcss-'))
+      config = path.join(dir, 'config.json')
+      source = path.join(dir, 'src', 'sub', 'a.css')
+      fs.mkdirSync(path.dirname(source), { recursive: true })
+      fs.writeFileSync(config, '{ "map": { "inline": false } }')
+      fs.writeFileSync(source, '.a { float: left; }')
+    })
+
+    // fs.rmSync needs Node 14.14
+    afterEach(() => (fs.rmSync || fs.rmdirSync)(dir, { recursive: true }))
+
+    function assertMap (output) {
+      const map = JSON.parse(fs.readFileSync(`${output}.map`, 'utf-8'))
+      assert.match(fs.readFileSync(output, 'utf-8'), /sourceMappingURL=a\.rtl\.css\.map /)
+      assert.equal(map.file, 'a.rtl.css')
+      assert.equal(path.resolve(path.dirname(output), map.sources[0]), source)
+    }
+
+    it('Should be written next to the output file', (done) => {
+      const output = path.join(dir, 'a.rtl.css')
+      runCommand('node', [bin, source, output, '--config', config, '--silent'], (err) => {
+        if (err) throw new Error(err)
+        assertMap(output)
+        done()
+      })
+    })
+
+    it('Should name each file when processing a directory', (done) => {
+      const output = path.join(dir, 'dist')
+      runCommand('node', [bin, '-d', path.join(dir, 'src'), output, '--config', config, '--silent'], (err) => {
+        if (err) throw new Error(err)
+        assertMap(path.join(output, 'sub', 'a.rtl.css'))
+        done()
+      })
+    })
+  })
+
+  describe('Exclude', () => {
+    let dir
+
+    beforeEach(() => {
+      dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rtlcss-'))
+      for (const name of ['a.css', 'a.rtl.css', 'a-ar.css']) {
+        fs.writeFileSync(path.join(dir, name), '.a { float: left; }')
+      }
+    })
+
+    // fs.rmSync needs Node 14.14
+    afterEach(() => (fs.rmSync || fs.rmdirSync)(dir, { recursive: true }))
+
+    function assertOutput (args, expected, done) {
+      const output = path.join(dir, 'dist')
+      runCommand('node', [bin, '-d', dir, output, '--silent', ...args], (err) => {
+        if (err) throw new Error(err)
+        assert.deepEqual(fs.readdirSync(output).sort(), expected)
+        done()
+      })
+    }
+
+    it('Should process every file by default', (done) => {
+      assertOutput([], ['a-ar.rtl.css', 'a.rtl.css', 'a.rtl.rtl.css'], done)
+    })
+
+    it('Should skip files having the default output extension', (done) => {
+      assertOutput(['-x'], ['a-ar.rtl.css', 'a.rtl.css'], done)
+    })
+
+    it('Should skip files having the given output extension', (done) => {
+      assertOutput(['--exclude', '--ext', '-ar.css'], ['a-ar.css', 'a.rtl-ar.css'], done)
+    })
+  })
+
+  describe('JavaScript config', () => {
+    const config = `module.exports = {
+      options: { autoRename: true },
+      plugins: [{
+        name: 'test',
+        priority: 1,
+        directives: { control: {}, value: [] },
+        processors: [{ expr: /^color$/, action: (prop, value) => ({ prop, value: 'blue' }) }]
+      }],
+      hooks: { post (root) { root.append('.post { top: 0 }') } }
+    }`
+    let dir
+
+    beforeEach(() => {
+      dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rtlcss-'))
+      fs.writeFileSync(path.join(dir, 'a.css'), '.a { float: left; color: red } .left { top: 0 }')
+    })
+
+    // fs.rmSync needs Node 14.14
+    afterEach(() => (fs.rmSync || fs.rmdirSync)(dir, { recursive: true }))
+
+    for (const name of ['rtlcss.config.js', 'rtlcss.config.cjs']) {
+      it(`Should load options, plugins and hooks from ${name}`, (done) => {
+        fs.writeFileSync(path.join(dir, name), config)
+        runCommand('node', [bin, path.join(dir, 'a.css'), '--config', path.join(dir, name), '--silent'], (err) => {
+          if (err) throw new Error(err)
+          const output = fs.readFileSync(path.join(dir, 'a.rtl.css'), 'utf-8')
+          assert.equal(output, '.a { float: right; color: blue } .right { top: 0 } .post { top: 0 }')
+          done()
+        })
+      })
+    }
   })
 })

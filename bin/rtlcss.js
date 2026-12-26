@@ -16,11 +16,12 @@ Option           Description
 --------------   ----------------------------------------------
 -h,--help        Print help (this message) and exit.
 -v,--version     Print version number and exit.
--c,--config      Path to configuration settings file.
+-c,--config      Path to configuration settings file (JSON, .js or .cjs).
 - ,--stdin       Read from stdin stream.
 -d,--directory   Process all *.css files from input directory (recursive).
 -e,--ext         Used with -d option to set the output files extension.
                  Default: ".rtl.css".
+-x,--exclude     Used with -d option to skip files having the output files extension.
 -s,--silent      Silent mode, no warnings or errors are printed.
 
 *If no destination is specified, output will be written to the same input folder as {source}.rtl.{ext}
@@ -32,7 +33,8 @@ const ErrorCodes = Object.freeze({
   ProcessingError: 2
 })
 
-let input, output, directory, ext, config
+let input, output, directory, exclude, config
+let ext = '.rtl.css'
 let currentErrorcode = ErrorCodes.Ok
 const args = process.argv.slice(2)
 
@@ -57,7 +59,7 @@ function printHelp () {
   printInfo(`Report issues to: ${bugs.url}`)
 }
 
-function processCSSFile (error, data, outputName) {
+function processCSSFile (error, data, inputName = input, outputName = output) {
   if (error) {
     printError(`rtlcss: ${error.message}`)
     return
@@ -67,8 +69,8 @@ function processCSSFile (error, data, outputName) {
   const opt = { map: false }
 
   if (input !== '-') {
-    opt.from = input
-    opt.to = output
+    opt.from = inputName
+    opt.to = outputName
   }
 
   if (!config) {
@@ -82,16 +84,15 @@ function processCSSFile (error, data, outputName) {
     result = postcss([rtlcss.configure(config)]).process(data, opt)
   }
 
-  if (output) {
-    const savePath = directory !== true ? output : outputName
-    printInfo('Saving:', savePath)
+  if (outputName) {
+    printInfo('Saving:', outputName)
 
-    fs.writeFile(savePath, result.css, (err) => {
+    fs.writeFile(outputName, result.css, (err) => {
       if (err) printError(err)
     })
 
     if (result.map) {
-      fs.writeFile(`${savePath}.map`, result.map, (err) => {
+      fs.writeFile(`${outputName}.map`, result.map.toString(), (err) => {
         if (err) printError(err)
       })
     }
@@ -126,13 +127,13 @@ function walk (dir, done) {
             }
           })
         } else {
-          // process only *.css files
-          if (path.extname(file) === '.css') {
+          // process only *.css files, -x excludes those having the output extension
+          if (path.extname(file) === '.css' && !(exclude && file.endsWith(ext))) {
             // TODO: this could probably be simplified
             // compute output directory
             const relativePath = path.relative(input, file).split(path.sep)
             relativePath.pop()
-            relativePath.push(path.basename(file).replace('.css', ext || '.rtl.css'))
+            relativePath.push(path.basename(file).replace('.css', ext))
 
             // set rtl filename
             const rtlFile = path.join(output, relativePath.join(path.sep))
@@ -146,7 +147,7 @@ function walk (dir, done) {
             // read and process the file.
             fs.readFile(file, 'utf8', (e, data) => {
               try {
-                processCSSFile(e, data, rtlFile)
+                processCSSFile(e, data, file, rtlFile)
               } catch (e) {
                 currentErrorcode = ErrorCodes.ProcessingError
                 printError(`rtlcss: error processing file ${file}`)
@@ -191,7 +192,11 @@ function main () {
         break
       case '-e':
       case '--ext':
-        ext = args.shift()
+        ext = args.shift() || ext
+        break
+      case '-x':
+      case '--exclude':
+        exclude = true
         break
       case '-s':
       case '--silent':

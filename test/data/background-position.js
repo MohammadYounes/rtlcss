@@ -32,6 +32,12 @@ module.exports = [
     reversable: false
   },
   {
+    should: 'Should complement percentage horizontal position with exponent',
+    expected: 'div {background-position:75% 5e1%;}',
+    input: 'div {background-position:2.5e1% 5e1%;}',
+    reversable: false
+  },
+  {
     should: 'Should complement percentage horizontal position with calc',
     expected: 'div {background-position:calc(100% - (30% + 50px)) 75%;}',
     input: 'div {background-position:calc(30% + 50px) 75%;}',
@@ -108,5 +114,35 @@ module.exports = [
     expected: 'div {background-position: left 5px bottom, top 15px right;}',
     input: 'div {background-position: right 5px bottom, top 15px left;}',
     reversable: true
+  },
+  {
+    should: 'Should not mirror background-position with var',
+    expected: 'div {background-position: var(--x) 0, var(--x) var(--y);}',
+    input: 'div {background-position: var(--x) 0, var(--x) var(--y);}',
+    reversable: true
+  },
+  {
+    should: 'Should mirror background-position x when y is var',
+    expected: 'div {background-position: right 10px top var(--y), 70% var(--y);}',
+    input: 'div {background-position: 10px var(--y), 30% var(--y);}',
+    reversable: false
+  },
+  {
+    should: 'Should not mirror position-x with var',
+    expected: 'div {background-position-x:var(--x), left var(--y);}',
+    input: 'div {background-position-x:var(--x), right var(--y);}',
+    reversable: true
+  },
+  {
+    should: 'Should not mirror y when x is a math function',
+    expected: 'div {background-position: min(10px, 2%) 5px, env(--x) 0;}',
+    input: 'div {background-position: min(10px, 2%) 5px, env(--x) 0;}',
+    reversable: true
+  },
+  {
+    should: 'Should mirror x when y is a math function',
+    expected: 'div {background-position: right 10px top max(5px, 2%);}',
+    input: 'div {background-position: 10px max(5px, 2%);}',
+    reversable: false
   }
 ]
