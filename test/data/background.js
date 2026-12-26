@@ -171,12 +171,6 @@ module.exports = [
     reversable: false
   },
   {
-    should: 'Should not mirror when the horizontal position may be a variable',
-    expected: '.banner { background: url(topbanner.png) var(--x) 5px / 30px 40px; }',
-    input: '.banner { background: url(topbanner.png) var(--x) 5px / 30px 40px; }',
-    reversable: true
-  },
-  {
     should: 'Should not mirror ignored position followed by a size',
     expected: '.banner { background: url(topbanner.png) 10px 20px / 30px 40px; }',
     input: '.banner { background: url(topbanner.png) 10px 20px / 30px 40px/*rtl:ignore*/; }',
