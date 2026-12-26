@@ -16,7 +16,7 @@ Option           Description
 --------------   ----------------------------------------------
 -h,--help        Print help (this message) and exit.
 -v,--version     Print version number and exit.
--c,--config      Path to configuration settings file.
+-c,--config      Path to configuration settings file (JSON, .js or .cjs).
 - ,--stdin       Read from stdin stream.
 -d,--directory   Process all *.css files from input directory (recursive).
 -e,--ext         Used with -d option to set the output files extension.

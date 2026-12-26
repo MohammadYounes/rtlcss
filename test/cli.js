@@ -113,4 +113,38 @@ describe('# CLI', () => {
       assertOutput(['--exclude', '--ext', '-ar.css'], ['a-ar.css', 'a.rtl-ar.css'], done)
     })
   })
+
+  describe('JavaScript config', () => {
+    const config = `module.exports = {
+      options: { autoRename: true },
+      plugins: [{
+        name: 'test',
+        priority: 1,
+        directives: { control: {}, value: [] },
+        processors: [{ expr: /^color$/, action: (prop, value) => ({ prop, value: 'blue' }) }]
+      }],
+      hooks: { post (root) { root.append('.post { top: 0 }') } }
+    }`
+    let dir
+
+    beforeEach(() => {
+      dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rtlcss-'))
+      fs.writeFileSync(path.join(dir, 'a.css'), '.a { float: left; color: red } .left { top: 0 }')
+    })
+
+    // fs.rmSync needs Node 14.14
+    afterEach(() => (fs.rmSync || fs.rmdirSync)(dir, { recursive: true }))
+
+    for (const name of ['rtlcss.config.js', 'rtlcss.config.cjs']) {
+      it(`Should load options, plugins and hooks from ${name}`, (done) => {
+        fs.writeFileSync(path.join(dir, name), config)
+        runCommand('node', [bin, path.join(dir, 'a.css'), '--config', path.join(dir, name), '--silent'], (err) => {
+          if (err) throw new Error(err)
+          const output = fs.readFileSync(path.join(dir, 'a.rtl.css'), 'utf-8')
+          assert.equal(output, '.a { float: right; color: blue } .right { top: 0 } .post { top: 0 }')
+          done()
+        })
+      })
+    }
+  })
 })
