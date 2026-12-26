@@ -38,6 +38,12 @@ module.exports = [
     reversable: true
   },
   {
+    should: 'Should mirror transform (rotation around the y axis): matrix3d',
+    expected: 'div { transform: matrix3d(0.8, 0, 0.6, 0, 0, 1, 0, 0, -0.6, 0, 0.8, 0, 0, 0, 0, 1); }',
+    input: 'div { transform: matrix3d(0.8, 0, -0.6, 0, 0, 1, 0, 0, 0.6, 0, 0.8, 0, 0, 0, 0, 1); }',
+    reversable: true
+  },
+  {
     should: 'Should not mirror transform with var : matrix3d',
     expected: 'div { transform:matrix3d(0.227114470162179, var(--a), 0, var(--b), var(--c), 1.53997196559414, 0, 0.000596368270149729, 0, 0, 1, 0, var(--d), 67, 0, 1); }',
     input: 'div { transform:matrix3d(0.227114470162179, var(--a), 0, var(--b), var(--c), 1.53997196559414, 0, 0.000596368270149729, 0, 0, 1, 0, var(--d), 67, 0, 1); }',
