@@ -10,15 +10,15 @@ module.exports = [
   },
   {
     should: 'Should process string map in src() (processUrls:true)',
-    expected: 'div { background-image: src(images/rtl.png);}',
-    input: 'div { background-image: src(images/ltr.png);}',
+    expected: 'div { background-image: src("images/rtl.png");}',
+    input: 'div { background-image: src("images/ltr.png");}',
     reversable: true,
     options: { processUrls: true }
   },
   {
     should: 'Should not process string map in src() (processUrls:{atrule:true})',
-    expected: 'div { background-image: src(images/ltr.png);}',
-    input: 'div { background-image: src(images/ltr.png);}',
+    expected: 'div { background-image: src("images/ltr.png");}',
+    input: 'div { background-image: src("images/ltr.png");}',
     reversable: true,
     options: { processUrls: { atrule: true } }
   },

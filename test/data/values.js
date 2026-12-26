@@ -93,6 +93,13 @@ module.exports = [
     options: { processUrls: true }
   },
   {
+    should: 'Should process string map in src(): cursor (processUrls: true)',
+    expected: '.foo { cursor: src("right.cur"), src("rtl.cur"), se-resize, auto }',
+    input: '.foo { cursor: src("left.cur"), src("ltr.cur"), sw-resize, auto }',
+    reversable: true,
+    options: { processUrls: true }
+  },
+  {
     should: 'Should not process string map in data url: cursor (processUrls: true)',
     expected: '.foo { cursor: url(data:image/png;base64,ltr), url(data:image/png;base64,rtl), se-resize, auto }',
     input: '.foo { cursor: url(data:image/png;base64,ltr), url(data:image/png;base64,rtl), sw-resize, auto }',
