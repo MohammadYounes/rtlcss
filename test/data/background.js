@@ -121,5 +121,59 @@ module.exports = [
     expected: '.banner { background: url(topbanner.png) calc(100% - (19% + 2px)) top #00D repeat-y fixed; }',
     input: '.banner { background: url(topbanner.png) calc(19% + 2px) top #00D repeat-y fixed; }',
     reversable: false
+  },
+  {
+    should: 'Should mirror position followed by a size (length units)',
+    expected: '.banner { background: url(topbanner.png) right 10px top 20px / 30px 40px no-repeat; }',
+    input: '.banner { background: url(topbanner.png) 10px 20px / 30px 40px no-repeat; }',
+    reversable: false
+  },
+  {
+    should: 'Should mirror position followed by a size (percentage)',
+    expected: '.banner { background: url(topbanner.png) 75% 50% / 30px auto; }',
+    input: '.banner { background: url(topbanner.png) 25% 50% / 30px auto; }',
+    reversable: true
+  },
+  {
+    should: 'Should treat 0 as 0% when followed by a size',
+    expected: '.banner { background: url(topbanner.png) 100% 0/100% 50%; }',
+    input: '.banner { background: url(topbanner.png) 0 0/100% 50%; }',
+    reversable: false
+  },
+  {
+    should: 'Should mirror one-value position followed by a size',
+    expected: '.banner { background: url(topbanner.png) right 10px top 50% / 30px; }',
+    input: '.banner { background: url(topbanner.png) 10px / 30px; }',
+    reversable: false
+  },
+  {
+    should: 'Should mirror position followed by a size (cover)',
+    expected: '.banner { background: url(topbanner.png) right 10px top 20px / cover; }',
+    input: '.banner { background: url(topbanner.png) 10px 20px / cover; }',
+    reversable: false
+  },
+  {
+    should: 'Should mirror position followed by a size (multiple layers)',
+    expected: '.banner { background: url(a.png) 100% 0 / 10px 20px, url(b.png) right 5px top 6px / 7px 8px; }',
+    input: '.banner { background: url(a.png) 0 0 / 10px 20px, url(b.png) 5px 6px / 7px 8px; }',
+    reversable: false
+  },
+  {
+    should: 'Should not confuse slashes inside functions with a size',
+    expected: '.banner { background: rgb(0 0 0 / 50%) url(img/a.png) calc(100% - (90% / 3)) 5px / calc(100% / 3) 40px; }',
+    input: '.banner { background: rgb(0 0 0 / 50%) url(img/a.png) calc(90% / 3) 5px / calc(100% / 3) 40px; }',
+    reversable: false
+  },
+  {
+    should: 'Should mirror position followed by a size when the image is a variable',
+    expected: '.banner { background: var(--image) right 10px top 20px / 30px 40px; }',
+    input: '.banner { background: var(--image) 10px 20px / 30px 40px; }',
+    reversable: false
+  },
+  {
+    should: 'Should not mirror ignored position followed by a size',
+    expected: '.banner { background: url(topbanner.png) 10px 20px / 30px 40px; }',
+    input: '.banner { background: url(topbanner.png) 10px 20px / 30px 40px/*rtl:ignore*/; }',
+    reversable: false
   }
 ]

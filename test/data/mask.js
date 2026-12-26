@@ -102,5 +102,17 @@ module.exports = [
     expected: 'div {mask:url(a.svg) no-repeat 81% top}',
     input: 'div {mask:url(a.svg) no-repeat 19% top}',
     reversable: true
+  },
+  {
+    should: 'Should mirror mask shorthand position followed by a size',
+    expected: 'div {mask:url(a.svg) right 10px top 5px / 30px 40px no-repeat}',
+    input: 'div {mask:url(a.svg) 10px 5px / 30px 40px no-repeat}',
+    reversable: false
+  },
+  {
+    should: 'Should complement mask shorthand percentage position followed by a size',
+    expected: 'div {-webkit-mask:url(a.svg) 81% 0 / 30px 40px}',
+    input: 'div {-webkit-mask:url(a.svg) 19% 0 / 30px 40px}',
+    reversable: true
   }
 ]
