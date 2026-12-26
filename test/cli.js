@@ -5,6 +5,8 @@
 const assert = require('assert').strict
 const { spawn } = require('child_process')
 const fs = require('fs')
+const os = require('os')
+const path = require('path')
 const bin = require('../package.json').bin.rtlcss
 
 const configPath = './test/css/config.json'
@@ -32,6 +34,47 @@ describe('# CLI', () => {
             done()
           })
         })
+      })
+    })
+  })
+
+  describe('Separate source maps', () => {
+    let dir, config, source
+
+    beforeEach(() => {
+      dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rtlcss-'))
+      config = path.join(dir, 'config.json')
+      source = path.join(dir, 'src', 'sub', 'a.css')
+      fs.mkdirSync(path.dirname(source), { recursive: true })
+      fs.writeFileSync(config, '{ "map": { "inline": false } }')
+      fs.writeFileSync(source, '.a { float: left; }')
+    })
+
+    // fs.rmSync needs Node 14.14
+    afterEach(() => (fs.rmSync || fs.rmdirSync)(dir, { recursive: true }))
+
+    function assertMap (output) {
+      const map = JSON.parse(fs.readFileSync(`${output}.map`, 'utf-8'))
+      assert.match(fs.readFileSync(output, 'utf-8'), /sourceMappingURL=a\.rtl\.css\.map /)
+      assert.equal(map.file, 'a.rtl.css')
+      assert.equal(path.resolve(path.dirname(output), map.sources[0]), source)
+    }
+
+    it('Should be written next to the output file', (done) => {
+      const output = path.join(dir, 'a.rtl.css')
+      runCommand('node', [bin, source, output, '--config', config, '--silent'], (err) => {
+        if (err) throw new Error(err)
+        assertMap(output)
+        done()
+      })
+    })
+
+    it('Should name each file when processing a directory', (done) => {
+      const output = path.join(dir, 'dist')
+      runCommand('node', [bin, '-d', path.join(dir, 'src'), output, '--config', config, '--silent'], (err) => {
+        if (err) throw new Error(err)
+        assertMap(path.join(output, 'sub', 'a.rtl.css'))
+        done()
       })
     })
   })

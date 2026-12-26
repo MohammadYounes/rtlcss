@@ -57,7 +57,7 @@ function printHelp () {
   printInfo(`Report issues to: ${bugs.url}`)
 }
 
-function processCSSFile (error, data, outputName) {
+function processCSSFile (error, data, inputName = input, outputName = output) {
   if (error) {
     printError(`rtlcss: ${error.message}`)
     return
@@ -67,8 +67,8 @@ function processCSSFile (error, data, outputName) {
   const opt = { map: false }
 
   if (input !== '-') {
-    opt.from = input
-    opt.to = output
+    opt.from = inputName
+    opt.to = outputName
   }
 
   if (!config) {
@@ -82,16 +82,15 @@ function processCSSFile (error, data, outputName) {
     result = postcss([rtlcss.configure(config)]).process(data, opt)
   }
 
-  if (output) {
-    const savePath = directory !== true ? output : outputName
-    printInfo('Saving:', savePath)
+  if (outputName) {
+    printInfo('Saving:', outputName)
 
-    fs.writeFile(savePath, result.css, (err) => {
+    fs.writeFile(outputName, result.css, (err) => {
       if (err) printError(err)
     })
 
     if (result.map) {
-      fs.writeFile(`${savePath}.map`, result.map, (err) => {
+      fs.writeFile(`${outputName}.map`, result.map.toString(), (err) => {
         if (err) printError(err)
       })
     }
@@ -146,7 +145,7 @@ function walk (dir, done) {
             // read and process the file.
             fs.readFile(file, 'utf8', (e, data) => {
               try {
-                processCSSFile(e, data, rtlFile)
+                processCSSFile(e, data, file, rtlFile)
               } catch (e) {
                 currentErrorcode = ErrorCodes.ProcessingError
                 printError(`rtlcss: error processing file ${file}`)
