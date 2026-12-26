@@ -44,6 +44,12 @@ module.exports = [
     reversable: false
   },
   {
+    should: 'Should mirror object-position expressed in length unit (vertical keyword)',
+    expected: 'div {object-position:right 10px top 50%;}',
+    input: 'div {object-position:10px center;}',
+    reversable: false
+  },
+  {
     should: 'Should mirror object-position',
     expected: 'div {object-position:right 75%;}',
     input: 'div {object-position:left 75%;}',
