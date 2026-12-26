@@ -132,5 +132,17 @@ module.exports = [
     expected: 'div {background-position-x:var(--x), left var(--y);}',
     input: 'div {background-position-x:var(--x), right var(--y);}',
     reversable: true
+  },
+  {
+    should: 'Should not mirror y when x is a math function',
+    expected: 'div {background-position: min(10px, 2%) 5px, env(--x) 0;}',
+    input: 'div {background-position: min(10px, 2%) 5px, env(--x) 0;}',
+    reversable: true
+  },
+  {
+    should: 'Should mirror x when y is a math function',
+    expected: 'div {background-position: right 10px top max(5px, 2%);}',
+    input: 'div {background-position: 10px max(5px, 2%);}',
+    reversable: false
   }
 ]

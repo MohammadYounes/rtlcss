@@ -117,5 +117,11 @@ module.exports = [
     expected: '.foo { transition-property: right; }',
     input: '.foo { transition-property: left; }',
     reversable: true
+  },
+  {
+    should: 'Should not mirror shadow y when x is a math function',
+    expected: 'div { box-shadow: clamp(1px, 2vw, 3px) 5px red; }',
+    input: 'div { box-shadow: clamp(1px, 2vw, 3px) 5px red; }',
+    reversable: true
   }
 ]

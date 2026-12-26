@@ -318,5 +318,11 @@ module.exports = [
     expected: 'div { transform: translateX(-ms-calc(-1*(((25%/2) * 10px)))) translateY(-moz-calc(((25%/2) * 10rad))) rotate(calc(-1*(((25%/2) * 10grad)))); }',
     input: 'div { transform: translateX(-ms-calc(((25%/2) * 10px))) translateY(-moz-calc(((25%/2) * 10rad))) rotate(calc(((25%/2) * 10grad))); }',
     reversable: false
+  },
+  {
+    should: 'Should not mirror translate y when x is a math function',
+    expected: 'div { translate: min(10px, 2%) 5px; }',
+    input: 'div { translate: min(10px, 2%) 5px; }',
+    reversable: true
   }
 ]
