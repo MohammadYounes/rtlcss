@@ -12,6 +12,7 @@ const tests = {
   '# Background Position:': require('./data/background-position.js'),
   '# Object Position:': require('./data/object-position.js'),
   '# Mask:': require('./data/mask.js'),
+  '# Images:': require('./data/images.js'),
   '# Properties:': require('./data/properties.js'),
   '# Values:': require('./data/values.js'),
   '# Values (N Value Syntax):': require('./data/values-n-syntax.js'),

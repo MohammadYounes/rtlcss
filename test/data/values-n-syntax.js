@@ -132,5 +132,24 @@ module.exports = [
     expected: 'div { box-shadow: inset -0.5em 1em 0 white; text-shadow: inset -0.5em 1em 0 white; }',
     input: 'div { box-shadow: inset .5em 1em 0 white; text-shadow: inset .5em 1em 0 white; }',
     reversable: false
-  }
+  },
+  ...[
+    'border-image-width',
+    'border-image-outset',
+    'mask-border-width',
+    'mask-border-outset',
+    '-webkit-mask-box-image-width',
+    '-webkit-mask-box-image-outset'
+  ].map((prop) => ({
+    should: `Should mirror property value: ${prop}`,
+    expected: `div { ${prop}: 1px 4 3px 2; }`,
+    input: `div { ${prop}: 1px 2 3px 4; }`,
+    reversable: true
+  })),
+  ...['border-image-slice', 'mask-border-slice'].map((prop) => ({
+    should: `Should not mirror property value: ${prop}`,
+    expected: `div { ${prop}: 1 2 3 4; }`,
+    input: `div { ${prop}: 1 2 3 4; }`,
+    reversable: false
+  }))
 ]
