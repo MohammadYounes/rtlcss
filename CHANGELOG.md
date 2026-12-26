@@ -1,5 +1,20 @@
 # RTLCSS Changelog
 
+## 4.6.0 - 26 Dec. 2026
+
+- Support images in `list-style`, `border-image`, `mask-border` and `shape-outside` (and their image, source and `-webkit-` versions): gradients are flipped, and URLs are processed when `processUrls` is on.
+- Support the width and outset of `border-image` and `mask-border`, on their own and in the shorthand.
+- Support `polygon()`, `circle()`, `ellipse()` and `inset()` in `clip-path` and `shape-outside`.
+- CLI: New option `-x,--exclude` to skip files having the output extension when processing a directory. (Closes [#64](https://github.com/MohammadYounes/rtlcss/issues/64))
+- CLI: `-c,--config` accepts `.js` and `.cjs` files, so plugins and hooks can be used from the command line.
+- CLI: Fix crash when writing separate source maps on Node 14 and newer, and maps naming the folder instead of the file with `-d`.
+- Fix `background` and `mask` position not being flipped when followed by a size. **Thanks @Jetttyy777**
+- Fix numbers written with an exponent. **Thanks @imeerkhurram**
+- Fix `min()`, `max()`, `clamp()` and `env()` not being counted as values, like `var()`.
+- Fix unclosed directives, options set by a directive and `autoRenameStrict` pairs leaking into the next processed file.
+- Stop processing URLs that are only a fragment, such as `url(#id)`, in `background`, `mask` and `clip-path`.
+- Add a guide for using RTLCSS with frameworks and build tools. **Thanks @jssrom**
+
 ## 4.5.0 - 19 Dec. 2026
 
 - Add support for `mask`, `mask-position` and `mask-image` (and their `-webkit-` versions). **Thanks @alialrikabi313**
