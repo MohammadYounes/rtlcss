@@ -80,6 +80,24 @@ module.exports = [
     reversable: true
   },
   {
+    should: 'Should mirror property value: cursor e',
+    expected: 'div { cursor:w-resize; }',
+    input: 'div { cursor:e-resize; }',
+    reversable: true
+  },
+  {
+    should: 'Should mirror property value: cursor e in a fallback list',
+    expected: 'div { cursor:url(grab.cur), w-resize; }',
+    input: 'div { cursor:url(grab.cur), e-resize; }',
+    reversable: true
+  },
+  {
+    should: 'Should keep property value as is: cursor n, s, col and row',
+    expected: 'div { cursor:n-resize; } p { cursor:s-resize; } a { cursor:col-resize; } b { cursor:row-resize; }',
+    input: 'div { cursor:n-resize; } p { cursor:s-resize; } a { cursor:col-resize; } b { cursor:row-resize; }',
+    reversable: false
+  },
+  {
     should: 'Should keep property value as is: cursor ew',
     expected: 'div { cursor:ew-resize; }',
     input: 'div { cursor:ew-resize; }',
