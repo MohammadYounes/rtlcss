@@ -45,7 +45,7 @@ module.exports = [
   },
   {
     should: 'Should mirror horizontal position expressed in length unit (vertical keyword)',
-    expected: '.banner { background: url(topbanner.png) right 20px top 50% / 30px no-repeat, url(topbanner.png) right 10px bottom 0; }',
+    expected: '.banner { background: url(topbanner.png) right 20px top 50% / 30px no-repeat, url(topbanner.png) right 10px top 100%; }',
     input: '.banner { background: url(topbanner.png) 20px center / 30px no-repeat, url(topbanner.png) 10px bottom; }',
     reversable: false
   },

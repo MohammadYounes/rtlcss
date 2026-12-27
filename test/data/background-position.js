@@ -27,7 +27,7 @@ module.exports = [
   },
   {
     should: 'Should flip position expressed in length unit (vertical keyword)',
-    expected: 'div {background-position:right 10px top 50%, right -1.5em top 0, right 0px bottom 0}',
+    expected: 'div {background-position:right 10px top 50%, right -1.5em top 0, right 0px top 100%}',
     input: 'div {background-position:10px center, -1.5em top, 0px bottom}',
     reversable: false
   },
