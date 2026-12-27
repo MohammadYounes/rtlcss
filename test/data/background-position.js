@@ -150,5 +150,11 @@ module.exports = [
     expected: 'div {background-position: right 10px top max(5px, 2%);}',
     input: 'div {background-position: 10px max(5px, 2%);}',
     reversable: false
+  },
+  {
+    should: 'Should complement percentage without floating point errors',
+    expected: 'div {background-position: 35.9% 0, 0.1% 0, 66.666666666667% 0;}',
+    input: 'div {background-position: 64.1% 0, 99.9% 0, 33.333333333333% 0;}',
+    reversable: true
   }
 ]
