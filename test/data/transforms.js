@@ -330,5 +330,11 @@ module.exports = [
     expected: 'div { translate: min(10px, 2%) 5px; }',
     input: 'div { translate: min(10px, 2%) 5px; }',
     reversable: true
+  },
+  {
+    should: 'Should mirror transform (with a plus sign): translateX rotate',
+    expected: 'div { transform: translateX(-10px) rotate(-5deg); }',
+    input: 'div { transform: translateX(+10px) rotate(+5deg); }',
+    reversable: false
   }
 ]
