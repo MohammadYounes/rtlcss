@@ -21,6 +21,7 @@ const tests = {
   '# Transform Origin:': require('./data/transform-origin.js'),
   '# Perspective Origin:': require('./data/perspective-origin.js'),
   '# Translate and Rotate:': require('./data/translate-rotate.js'),
+  '# Anchor Positioning:': require('./data/anchor-positioning.js'),
   '# RTLCSS (Options):': require('./data/rtlcss-options.js'),
   '# RTLCSS (Directives):': require('./data/rtlcss-directives.js'),
   '# RTLCSS (String Map):': require('./data/rtlcss-stringMap.js'),
