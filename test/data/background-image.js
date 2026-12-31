@@ -90,6 +90,42 @@ module.exports = [
     reversable: true
   },
   {
+    should: 'Should flip the x position of a radial gradient (zero)',
+    expected: 'div { background-image: radial-gradient(circle at 100% 100%, red, blue);}',
+    input: 'div { background-image: radial-gradient(circle at 0 100%, red, blue);}',
+    reversable: false
+  },
+  {
+    should: 'Should flip the x position of a radial gradient (length)',
+    expected: 'div { background-image: radial-gradient(circle at right 10px top 20px, red 5px, blue 50%);}',
+    input: 'div { background-image: radial-gradient(circle at left 10px top 20px, red 5px, blue 50%);}',
+    reversable: true
+  },
+  {
+    should: 'Should flip the x position of a radial gradient (length, without keywords)',
+    expected: 'div { background-image: radial-gradient(circle at right 10px top 20px, red 5px, blue 50%);}',
+    input: 'div { background-image: radial-gradient(circle at 10px 20px, red 5px, blue 50%);}',
+    reversable: false
+  },
+  {
+    should: 'Should flip the x position of a radial gradient (calc)',
+    expected: 'div { background-image: radial-gradient(circle at calc(100% - (100% - 10px)) 20px, red, blue);}',
+    input: 'div { background-image: radial-gradient(circle at calc(100% - 10px) 20px, red, blue);}',
+    reversable: false
+  },
+  {
+    should: 'Should flip the x position of a conic gradient (zero)',
+    expected: 'div { background-image: conic-gradient(from -90deg at 100% 0, red, blue);}',
+    input: 'div { background-image: conic-gradient(from 90deg at 0 0, red, blue);}',
+    reversable: false
+  },
+  {
+    should: 'Should flip the x position of a radial gradient followed by a color space',
+    expected: 'div { background-image: radial-gradient(at 80% 30% in display-p3, red, blue);}',
+    input: 'div { background-image: radial-gradient(at 20% 30% in display-p3, red, blue);}',
+    reversable: true
+  },
+  {
     should: 'Should process a very long url quickly',
     expected: `div { background-image: url("${'abcdefghij'.repeat(100000)}");}`,
     input: `div { background-image: url("${'abcdefghij'.repeat(100000)}");}`,
