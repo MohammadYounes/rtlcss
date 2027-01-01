@@ -142,5 +142,19 @@ module.exports = [
     input: 'div { transform-origin:0.5rem 2rem; }',
     reversable: false,
     options: { useCalc: true }
+  },
+  {
+    should: 'Should keep the blacklist when options are set by a directive',
+    expected: '.left { color: red; }',
+    input: '/*rtl:options:{"blacklist":{}}*//*rtl:config:{"options":{"autoRename":true}}*/.left { color: red; }',
+    reversable: false,
+    options: { blacklist: { rtlcss: { config: true } } }
+  },
+  {
+    should: 'Should keep the blacklist when config is set by a directive',
+    expected: '.left { color: red; }',
+    input: '/*rtl:config:{"options":{"blacklist":{}}}*//*rtl:options:{"autoRename":true}*/.left { color: red; }',
+    reversable: false,
+    options: { blacklist: { rtlcss: { options: true } } }
   }
 ]
