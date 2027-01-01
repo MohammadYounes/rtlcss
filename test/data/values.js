@@ -141,5 +141,11 @@ module.exports = [
     expected: 'div { box-shadow: clamp(1px, 2vw, 3px) 5px red; }',
     input: 'div { box-shadow: clamp(1px, 2vw, 3px) 5px red; }',
     reversable: true
+  },
+  {
+    should: 'Should mirror property names: will-change',
+    expected: 'div { will-change:right, transform, margin-left; }',
+    input: 'div { will-change:left, transform, margin-right; }',
+    reversable: true
   }
 ]
