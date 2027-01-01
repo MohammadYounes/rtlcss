@@ -108,5 +108,23 @@ module.exports = [
     expected: 'div { --safe-area-inset-left: env(safe-area-inset-right); padding-right: var(--safe-area-inset-left); }',
     input: 'div { --safe-area-inset-left: env(safe-area-inset-left); padding-left: var(--safe-area-inset-left); }',
     reversable: true
+  },
+  {
+    should: 'Should swap the left and right pages, and their margin boxes',
+    expected: '@page left:right { margin-left: 3cm; @top-right-corner { content: "a"; } @left-middle { content: "b"; } }',
+    input: '@page left:left { margin-right: 3cm; @top-left-corner { content: "a"; } @right-middle { content: "b"; } }',
+    reversable: true
+  },
+  {
+    should: 'Should swap the left and right pages (without a space)',
+    expected: '@page:right{margin-left:3cm;@top-right{content:"a"}}',
+    input: '@page:left{margin-right:3cm;@top-left{content:"a"}}',
+    reversable: true
+  },
+  {
+    should: 'Should not swap ignored pages',
+    expected: '@page :left { margin-right: 3cm; @top-left { content: "a"; } }',
+    input: '/*rtl:ignore*/ @page :left { margin-right: 3cm; @top-left { content: "a"; } }',
+    reversable: false
   }
 ]
