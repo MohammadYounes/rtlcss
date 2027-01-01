@@ -8,6 +8,12 @@ module.exports = [
     reversable: false
   },
   {
+    should: 'Should mirror shorthand position keywords regardless of case',
+    expected: '.banner { background: top left / 20px 30px no-repeat; }',
+    input: '.banner { background: top Right / 20px 30px no-repeat; }',
+    reversable: false
+  },
+  {
     should: 'Should complement percentage horizontal position',
     expected: '.banner { background: 81% top url(topbanner.png) #00D repeat-y fixed; }',
     input: '.banner { background: 19% top url(topbanner.png) #00D repeat-y fixed; }',
