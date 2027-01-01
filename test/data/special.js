@@ -89,5 +89,24 @@ module.exports = [
     expected: 'div { transform: rotate3d(var(--fa-flip-x, 0), var(--fa-flip-y, 1), var(--fa-flip-z, 0), var(--fa-flip-angle, -180deg)); }',
     input: 'div { transform: rotate3d(var(--fa-flip-x, 0), var(--fa-flip-y, 1), var(--fa-flip-z, 0), var(--fa-flip-angle, -180deg)); }',
     reversable: true
+  },
+  {
+    should: 'Should flip env(safe-area-inset-*) in properties that do not flip',
+    expected: 'div { width: calc(100% - env(safe-area-inset-right)); }',
+    input: 'div { width: calc(100% - env(safe-area-inset-left)); }',
+    reversable: true
+  },
+  {
+    should: 'Should not flip env(safe-area-inset-*) in properties that do not flip (processEnv:false)',
+    expected: 'div { width: calc(100% - env(safe-area-inset-left)); }',
+    input: 'div { width: calc(100% - env(safe-area-inset-left)); }',
+    reversable: true,
+    options: { processEnv: false }
+  },
+  {
+    should: 'Should keep the name of a variable (safe-area-inset-*)',
+    expected: 'div { --safe-area-inset-left: env(safe-area-inset-right); padding-right: var(--safe-area-inset-left); }',
+    input: 'div { --safe-area-inset-left: env(safe-area-inset-left); padding-left: var(--safe-area-inset-left); }',
+    reversable: true
   }
 ]
