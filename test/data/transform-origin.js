@@ -174,5 +174,17 @@ module.exports = [
     expected: 'div { transform-origin:bottom left 10%; }',
     input: 'div { transform-origin:bottom right 10%; }',
     reversable: true
+  },
+  {
+    should: 'Should not mirror the vertical origin',
+    expected: 'div { -webkit-transform-origin-y: 20%; }',
+    input: 'div { -webkit-transform-origin-y: 20%; }',
+    reversable: true
+  },
+  {
+    should: 'Should mirror the horizontal origin',
+    expected: 'div { -webkit-transform-origin-x: 80%; }',
+    input: 'div { -webkit-transform-origin-x: 20%; }',
+    reversable: true
   }
 ]
