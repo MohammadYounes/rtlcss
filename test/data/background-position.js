@@ -162,5 +162,11 @@ module.exports = [
     expected: 'div {background-position: 35.9% 0, 0.1% 0, 66.666666666667% 0;}',
     input: 'div {background-position: 64.1% 0, 99.9% 0, 33.333333333333% 0;}',
     reversable: true
+  },
+  {
+    should: 'Should flip position expressed in container and viewport units',
+    expected: 'div { background-position: right 10cqw top 50%, right 10dvw top 20px; }',
+    input: 'div { background-position: 10cqw, 10dvw 20px; }',
+    reversable: false
   }
 ]
