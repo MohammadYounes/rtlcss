@@ -80,6 +80,42 @@ module.exports = [
     reversable: false
   },
   {
+    should: 'Should not mirror rotate (uppercase X axis)',
+    expected: 'div { rotate: X 45deg; }',
+    input: 'div { rotate: X 45deg; }',
+    reversable: false
+  },
+  {
+    should: 'Should not mirror rotate (uppercase X axis, angle first)',
+    expected: 'div { rotate: 45deg X; }',
+    input: 'div { rotate: 45deg X; }',
+    reversable: false
+  },
+  {
+    should: 'Should not mirror rotate (uppercase X axis) with calc',
+    expected: 'div { rotate: X calc(45deg + 10deg); }',
+    input: 'div { rotate: X calc(45deg + 10deg); }',
+    reversable: false
+  },
+  {
+    should: 'Should not mirror rotate (uppercase X axis) with comments',
+    expected: 'div { rotate: X/**/45deg; } span { rotate: 30deg/**/X; }',
+    input: 'div { rotate: X/**/45deg; } span { rotate: 30deg/**/X; }',
+    reversable: false
+  },
+  {
+    should: 'Should mirror rotate (uppercase Y and Z axes)',
+    expected: 'div { rotate: Y -30deg; } span { rotate: -0.5turn Z; }',
+    input: 'div { rotate: Y 30deg; } span { rotate: 0.5turn Z; }',
+    reversable: true
+  },
+  {
+    should: 'Should not treat a variable name containing x as an axis',
+    expected: 'div { rotate: -1 2 3 var(--x); }',
+    input: 'div { rotate: 1 2 3 var(--x); }',
+    reversable: false
+  },
+  {
     should: 'Should not mirror rotate (x axis) across multiple declarations',
     expected: 'div { rotate: x 45deg; } span { rotate: x 30deg; }',
     input: 'div { rotate: x 45deg; } span { rotate: x 30deg; }',
