@@ -14,6 +14,12 @@ module.exports = [
     reversable: true
   },
   {
+    should: 'Should mirror the side of anchor() after a name in var()',
+    expected: 'div { right: anchor(var(--left) left); right: anchor(var(--a, --b) left, 10px); }',
+    input: 'div { left: anchor(var(--left) right); left: anchor(var(--a, --b) right, 10px); }',
+    reversable: true
+  },
+  {
     should: 'Should mirror the side of anchor() in inset',
     expected: 'div { inset: anchor(bottom) anchor(left) auto 0; }',
     input: 'div { inset: anchor(bottom) 0 auto anchor(right); }',
