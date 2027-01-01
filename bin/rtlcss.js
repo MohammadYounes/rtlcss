@@ -22,7 +22,7 @@ Option           Description
 -e,--ext         Used with -d option to set the output files extension.
                  Default: ".rtl.css".
 -x,--exclude     Used with -d option to skip files having the output files extension.
--s,--silent      Silent mode, no warnings or errors are printed.
+-s,--silent      Silent mode, only errors are printed (to stderr).
 
 *If no destination is specified, output will be written to the same input folder as {source}.rtl.{ext}
 `
