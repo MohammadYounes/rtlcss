@@ -42,8 +42,8 @@ module.exports = [
   },
   {
     should: 'Should not process string map in url with a fragment only (processUrls:true)',
-    expected: 'div { clip-path: url(#left); mask: url("#left"); }',
-    input: 'div { clip-path: url(#left); mask: url("#left"); }',
+    expected: 'div { clip-path: url(#left); mask: url("#fade-left"); }',
+    input: 'div { clip-path: url(#left); mask: url("#fade-left"); }',
     reversable: false,
     options: { processUrls: true }
   },
