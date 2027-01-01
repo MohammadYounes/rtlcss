@@ -126,6 +126,12 @@ module.exports = [
     reversable: true
   },
   {
+    should: 'Should flip radial and conic gradient positions with case-insensitive keywords',
+    expected: 'div { background-image: radial-gradient(at TOP left, red, blue), radial-gradient(at bottom right, red, blue), conic-gradient(at Top left, red, blue);}',
+    input: 'div { background-image: radial-gradient(at TOP RIGHT, red, blue), radial-gradient(at bottom LEFT, red, blue), conic-gradient(at Top Right, red, blue);}',
+    reversable: false
+  },
+  {
     should: 'Should process a very long url quickly',
     expected: `div { background-image: url("${'abcdefghij'.repeat(100000)}");}`,
     input: `div { background-image: url("${'abcdefghij'.repeat(100000)}");}`,
