@@ -175,6 +175,32 @@ describe('# CLI', () => {
           done()
         })
       })
+
+      it(`Should find ${name} without --config`, (done) => {
+        fs.writeFileSync(path.join(dir, name), config)
+        assertFound('.a { float: right; color: blue } .right { top: 0 } .post { top: 0 }', done)
+      })
+    }
+
+    it('Should find a JavaScript config in a parent folder', (done) => {
+      fs.writeFileSync(path.join(dir, 'rtlcss.config.cjs'), config)
+      fs.mkdirSync(path.join(dir, 'css'))
+      fs.renameSync(path.join(dir, 'a.css'), path.join(dir, 'css', 'a.css'))
+      assertFound('.a { float: right; color: blue } .right { top: 0 } .post { top: 0 }', done, 'css')
+    })
+
+    it('Should prefer a JSON config', (done) => {
+      fs.writeFileSync(path.join(dir, 'rtlcss.config.cjs'), config)
+      fs.writeFileSync(path.join(dir, '.rtlcssrc'), '{ "options": { "autoRename": false } }')
+      assertFound('.a { float: right; color: red } .left { top: 0 }', done)
+    })
+
+    function assertFound (expected, done, folder = '') {
+      runCommand('node', [bin, path.join(dir, folder, 'a.css'), '--silent'], (err) => {
+        if (err) throw new Error(err)
+        assert.equal(fs.readFileSync(path.join(dir, folder, 'a.rtl.css'), 'utf-8'), expected)
+        done()
+      })
     }
   })
 })
