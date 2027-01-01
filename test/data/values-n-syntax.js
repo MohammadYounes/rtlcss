@@ -163,6 +163,24 @@ module.exports = [
     input: 'div { filter: drop-shadow(var(--a) 4px red); }',
     reversable: true
   },
+  {
+    should: 'Should mirror the x offset of a drop-shadow with case-insensitive calc',
+    expected: 'div { filter: drop-shadow(CALC(-1*(2px + 3px)) 4px red) drop-shadow(CaLc(-1*(VAR(--X) + 2px)) 4px red); }',
+    input: 'div { filter: drop-shadow(CALC(2px + 3px) 4px red) drop-shadow(CaLc(VAR(--X) + 2px) 4px red); }',
+    reversable: false
+  },
+  {
+    should: 'Should preserve case-insensitive drop-shadow value functions as the x offset',
+    expected: 'div { filter: drop-shadow(VAR(--X) 4px red) drop-shadow(MIN(2px, 3px) 4px red); }',
+    input: 'div { filter: drop-shadow(VAR(--X) 4px red) drop-shadow(MIN(2px, 3px) 4px red); }',
+    reversable: true
+  },
+  {
+    should: 'Should mirror case-insensitive drop-shadow calc in a filter list',
+    expected: 'div { -webkit-filter: blur(2px) DROP-SHADOW(CALC(-1*(2px + 3px)) 4px red) hue-rotate(90deg); backdrop-filter: drop-shadow(VAR(--X) 4px red); }',
+    input: 'div { -webkit-filter: blur(2px) DROP-SHADOW(CALC(2px + 3px) 4px red) hue-rotate(90deg); backdrop-filter: drop-shadow(VAR(--X) 4px red); }',
+    reversable: false
+  },
   ...[
     'border-image-width',
     'border-image-outset',
