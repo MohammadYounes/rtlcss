@@ -8,6 +8,12 @@ module.exports = [
     reversable: true
   },
   {
+    should: 'Should mirror position keywords regardless of case',
+    expected: 'div {background-position:TOP left, bottom right, top CENTER;}',
+    input: 'div {background-position:TOP RIGHT, bottom Left, top CENTER;}',
+    reversable: false
+  },
+  {
     should: 'Should ignore mirroring invalid position',
     expected: 'div {background-position:25% left, right 25%;}',
     input: 'div {background-position:75% left, left 25%;}',
