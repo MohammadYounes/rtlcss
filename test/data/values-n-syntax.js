@@ -158,6 +158,12 @@ module.exports = [
     reversable: true
   },
   {
+    should: 'Should mirror only the x offset in IE shadow filters',
+    expected: 'div { filter: progid:DXImageTransform.Microsoft.DropShadow(OffY=3, OffX=-2) progid:DXImageTransform.Microsoft.Shadow(Strength=4, Direction=135); }',
+    input: 'div { filter: progid:DXImageTransform.Microsoft.DropShadow(OffY=3, OffX=2) progid:DXImageTransform.Microsoft.Shadow(Strength=4, Direction=135); }',
+    reversable: true
+  },
+  {
     should: 'Should not mirror property value with var: filter drop-shadow',
     expected: 'div { filter: drop-shadow(var(--a) 4px red); }',
     input: 'div { filter: drop-shadow(var(--a) 4px red); }',
