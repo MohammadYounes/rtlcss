@@ -132,6 +132,24 @@ module.exports = [
     reversable: false
   },
   {
+    should: 'Should not negate the angle of a color stop (conic gradient)',
+    expected: 'div { background-image: conic-gradient(red 10deg, blue 90deg), conic-gradient(at 80% 30%, red 10deg, blue 90deg);}',
+    input: 'div { background-image: conic-gradient(red 10deg, blue 90deg), conic-gradient(at 20% 30%, red 10deg, blue 90deg);}',
+    reversable: true
+  },
+  {
+    should: 'Should mirror angle after a color space with a number (linear and conic gradient)',
+    expected: 'div { background-image: linear-gradient(in display-p3 -45deg, red, blue), conic-gradient(in display-p3 from -45deg, red, blue);}',
+    input: 'div { background-image: linear-gradient(in display-p3 45deg, red, blue), conic-gradient(in display-p3 from 45deg, red, blue);}',
+    reversable: true
+  },
+  {
+    should: 'Should mirror angle after a comment (linear gradient)',
+    expected: 'div { background-image: linear-gradient(/* angle */ -45deg, red, blue);}',
+    input: 'div { background-image: linear-gradient(/* angle */ 45deg, red, blue);}',
+    reversable: true
+  },
+  {
     should: 'Should process a very long url quickly',
     expected: `div { background-image: url("${'abcdefghij'.repeat(100000)}");}`,
     input: `div { background-image: url("${'abcdefghij'.repeat(100000)}");}`,
