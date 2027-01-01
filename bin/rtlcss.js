@@ -49,6 +49,8 @@ function printInfo (...args) {
 }
 
 function printError (...args) {
+  // a printed error never exits as a success
+  currentErrorcode = currentErrorcode || ErrorCodes.ProcessingError
   args.forEach(a => console.error(picocolors.red(a)))
 }
 
