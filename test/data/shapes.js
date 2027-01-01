@@ -8,6 +8,7 @@ const shapes = [
   ['polygon() with functions', 'polygon(calc(50% + 5px) 0, var(--x) 1px, min(1px, 2%) 0)', 'polygon(calc(100% - (50% + 5px)) 0, calc(100% - var(--x)) 1px, calc(100% - min(1px, 2%)) 0)'],
   ['circle() without a position', 'circle(50%)', 'circle(50%)', true],
   ['circle() with keywords', 'circle(at left top)', 'circle(at right top)', true],
+  ['circle() with mixed-case keywords', 'circle(at TOP RIGHT)', 'circle(at TOP left)'],
   ['circle() with lengths', 'circle(40px at 20px 30px)', 'circle(40px at right 20px top 30px)'],
   ['ellipse()', 'ellipse(130px 140px at 20% 20%)', 'ellipse(130px 140px at 80% 20%)', true],
   ['ellipse() with edge offsets', 'ellipse(1px 2px at right 10px top 5px)', 'ellipse(1px 2px at left 10px top 5px)', true],
