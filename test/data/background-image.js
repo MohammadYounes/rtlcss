@@ -150,6 +150,36 @@ module.exports = [
     reversable: true
   },
   {
+    should: 'Should mirror angle in calc() (linear and conic gradient)',
+    expected: 'div { background-image: linear-gradient(calc(-1*(10deg + 35deg)), red, blue), conic-gradient(from calc(-1*(10deg + 35deg)) at 80% 30%, red, blue);}',
+    input: 'div { background-image: linear-gradient(calc(10deg + 35deg), red, blue), conic-gradient(from calc(10deg + 35deg) at 20% 30%, red, blue);}',
+    reversable: false
+  },
+  {
+    should: 'Should not negate calc() in a size, a position or a color stop',
+    expected: 'div { background-image: radial-gradient(calc(5px + 60px) 40px at 75% 50%, red, blue), conic-gradient(from var(--angle) at calc(100% - (10px + 5%)) 30%, red, blue), linear-gradient(red calc(10% + 5px), blue);}',
+    input: 'div { background-image: radial-gradient(calc(5px + 60px) 40px at 25% 50%, red, blue), conic-gradient(from var(--angle) at calc(10px + 5%) 30%, red, blue), linear-gradient(red calc(10% + 5px), blue);}',
+    reversable: false
+  },
+  {
+    should: 'Should mirror angle in a prefixed linear gradient',
+    expected: 'div { background-image: -webkit-linear-gradient(135deg, red, blue), -webkit-repeating-linear-gradient(225deg, red, blue 20px);}',
+    input: 'div { background-image: -webkit-linear-gradient(45deg, red, blue), -webkit-repeating-linear-gradient(-45deg, red, blue 20px);}',
+    reversable: true
+  },
+  {
+    should: 'Should mirror angle in a prefixed linear gradient (calc)',
+    expected: 'div { background-image: -webkit-linear-gradient(calc(180deg - calc(10deg + 35deg)), red, blue);}',
+    input: 'div { background-image: -webkit-linear-gradient(calc(10deg + 35deg), red, blue);}',
+    reversable: false
+  },
+  {
+    should: 'Should mirror angle in a prefixed linear gradient (other units)',
+    expected: 'div { background-image: -webkit-linear-gradient(0.4turn, red, blue), -webkit-linear-gradient(150grad, red, blue), -webkit-linear-gradient(2.14159265359rad, red, blue);}',
+    input: 'div { background-image: -webkit-linear-gradient(0.1turn, red, blue), -webkit-linear-gradient(50grad, red, blue), -webkit-linear-gradient(1rad, red, blue);}',
+    reversable: false
+  },
+  {
     should: 'Should process a very long url quickly',
     expected: `div { background-image: url("${'abcdefghij'.repeat(100000)}");}`,
     input: `div { background-image: url("${'abcdefghij'.repeat(100000)}");}`,
