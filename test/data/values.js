@@ -147,5 +147,11 @@ module.exports = [
     expected: 'div { will-change:right, transform, margin-left; }',
     input: 'div { will-change:left, transform, margin-right; }',
     reversable: true
+  },
+  {
+    should: 'Should mirror functions in uppercase',
+    expected: 'div { translate: CALC(-1*(1px + 2%)) 1px; box-shadow: VAR(--x) 1px red; background-position: CALC(100% - (1px + 2%)) 5px; }',
+    input: 'div { translate: CALC(1px + 2%) 1px; box-shadow: VAR(--x) 1px red; background-position: CALC(1px + 2%) 5px; }',
+    reversable: false
   }
 ]
