@@ -26,6 +26,12 @@ module.exports = [
     reversable: true
   },
   {
+    should: 'Should mirror property value: caption-side',
+    expected: 'div { caption-side:right; }',
+    input: 'div { caption-side:left; }',
+    reversable: true
+  },
+  {
     should: 'Should mirror property value: justify-content',
     expected: 'div { justify-content:right; }',
     input: 'div { justify-content:left; }',
