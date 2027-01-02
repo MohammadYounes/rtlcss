@@ -35,8 +35,8 @@ jobs:
       - name: Test
         run: npm test
 
-      - name: Publish to npm
-        run: npm publish
+      - name: Stage on npm # public once approved on npmjs.com
+        run: npm stage publish
 
       - name: Create the GitHub release
         env:
