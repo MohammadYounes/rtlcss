@@ -9,6 +9,12 @@ module.exports = [
     reversable: true
   },
   {
+    should: 'Should mirror mask gradient and position keywords regardless of case',
+    expected: 'div {mask-image: radial-gradient(at TOP left, black, transparent); mask-position: Top left;}',
+    input: 'div {mask-image: radial-gradient(at TOP RIGHT, black, transparent); mask-position: Top Right;}',
+    reversable: false
+  },
+  {
     should: 'Should mirror mask-position (percentage)',
     expected: 'div {mask-position:25% 10px;}',
     input: 'div {mask-position:75% 10px;}',

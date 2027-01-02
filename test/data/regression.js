@@ -30,5 +30,11 @@ module.exports = [
     expected: 'div { right: auto !important;}',
     input: 'div { right: /* rtl:ignore */auto !important;}',
     reversable: false
+  },
+  {
+    should: 'Should keep a replacement character (U+FFFD) in a value and in its comment',
+    expected: 'div { background: url("\uFFFD.png") /* \uFFFD */ right top; }',
+    input: 'div { background: url("\uFFFD.png") /* \uFFFD */ left top; }',
+    reversable: true
   }
 ]

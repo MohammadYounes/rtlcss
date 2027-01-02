@@ -16,6 +16,13 @@ module.exports = [
     options: { autoRename: true, autoRenameStrict: true }
   },
   {
+    should: 'Should rename every rule of a pair (autoRename:true,autoRenameStrict:true )',
+    expected: '.left { display:block; } @media print { .left { display:flex; } } .right { display:none; }',
+    input: '.right { display:block; } @media print { .right { display:flex; } } .left { display:none; }',
+    reversable: true,
+    options: { autoRename: true, autoRenameStrict: true }
+  },
+  {
     should: 'Should not rename selectors having directional decl. (default)',
     expected: '.right .rtl .bright .ultra { display:block; right:0; }',
     input: '.right .rtl .bright .ultra { display:block; left:0; }',
@@ -198,5 +205,19 @@ module.exports = [
     input: 'div { transform-origin:0.5rem 2rem; }',
     reversable: false,
     options: { useCalc: true }
+  },
+  {
+    should: 'Should keep the blacklist when options are set by a directive',
+    expected: '.left { color: red; }',
+    input: '/*rtl:options:{"blacklist":{}}*//*rtl:config:{"options":{"autoRename":true}}*/.left { color: red; }',
+    reversable: false,
+    options: { blacklist: { rtlcss: { config: true } } }
+  },
+  {
+    should: 'Should keep the blacklist when config is set by a directive',
+    expected: '.left { color: red; }',
+    input: '/*rtl:config:{"options":{"blacklist":{}}}*//*rtl:options:{"autoRename":true}*/.left { color: red; }',
+    reversable: false,
+    options: { blacklist: { rtlcss: { options: true } } }
   }
 ]

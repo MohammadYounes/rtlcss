@@ -8,6 +8,12 @@ module.exports = [
     reversable: true
   },
   {
+    should: 'Should mirror position keywords regardless of case',
+    expected: 'div {background-position:TOP left, bottom right, top CENTER;}',
+    input: 'div {background-position:TOP RIGHT, bottom Left, top CENTER;}',
+    reversable: false
+  },
+  {
     should: 'Should ignore mirroring invalid position',
     expected: 'div {background-position:25% left, right 25%;}',
     input: 'div {background-position:75% left, left 25%;}',
@@ -23,6 +29,12 @@ module.exports = [
     should: 'Should flip position expressed in length unit (two-value syntax)',
     expected: 'div {background-position:right 10px top 20px}',
     input: 'div {background-position:10px 20px}',
+    reversable: false
+  },
+  {
+    should: 'Should flip position expressed in length unit (vertical keyword)',
+    expected: 'div {background-position:right 10px top 50%, right -1.5em top 0, right 0px top 100%}',
+    input: 'div {background-position:10px center, -1.5em top, 0px bottom}',
     reversable: false
   },
   {
@@ -143,6 +155,18 @@ module.exports = [
     should: 'Should mirror x when y is a math function',
     expected: 'div {background-position: right 10px top max(5px, 2%);}',
     input: 'div {background-position: 10px max(5px, 2%);}',
+    reversable: false
+  },
+  {
+    should: 'Should complement percentage without floating point errors',
+    expected: 'div {background-position: 35.9% 0, 0.1% 0, 66.666666666667% 0;}',
+    input: 'div {background-position: 64.1% 0, 99.9% 0, 33.333333333333% 0;}',
+    reversable: true
+  },
+  {
+    should: 'Should flip position expressed in container and viewport units',
+    expected: 'div { background-position: right 10cqw top 50%, right 10dvw top 20px; }',
+    input: 'div { background-position: 10cqw, 10dvw 20px; }',
     reversable: false
   }
 ]

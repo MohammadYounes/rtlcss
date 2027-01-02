@@ -80,6 +80,12 @@ module.exports = [
     reversable: false
   },
   {
+    should: 'Should not mirror rotate (x axis) uppercase',
+    expected: 'div { rotate: X 45deg; }',
+    input: 'div { rotate: X 45deg; }',
+    reversable: true
+  },
+  {
     should: 'Should not mirror rotate (x axis) across multiple declarations',
     expected: 'div { rotate: x 45deg; } span { rotate: x 30deg; }',
     input: 'div { rotate: x 45deg; } span { rotate: x 30deg; }',

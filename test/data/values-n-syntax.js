@@ -133,6 +133,42 @@ module.exports = [
     input: 'div { box-shadow: inset .5em 1em 0 white; text-shadow: inset .5em 1em 0 white; }',
     reversable: false
   },
+  {
+    should: 'Should mirror property value: filter drop-shadow',
+    expected: 'div { filter: drop-shadow(-2px 4px 6px black); }',
+    input: 'div { filter: drop-shadow(2px 4px 6px black); }',
+    reversable: true
+  },
+  {
+    should: 'Should mirror property value: filter drop-shadow with the color first',
+    expected: 'div { filter: drop-shadow(rgb(0 128 128 / 50%) -2px 4px) drop-shadow(#ff0 -10.25px 5px); }',
+    input: 'div { filter: drop-shadow(rgb(0 128 128 / 50%) 2px 4px) drop-shadow(#ff0 10.25px 5px); }',
+    reversable: true
+  },
+  {
+    should: 'Should mirror only the drop-shadow in a filter list',
+    expected: 'div { filter: blur(2px) drop-shadow(-3px 0 1px rgba(0, 0, 0, .5)) hue-rotate(90deg); }',
+    input: 'div { filter: blur(2px) drop-shadow(3px 0 1px rgba(0, 0, 0, .5)) hue-rotate(90deg); }',
+    reversable: true
+  },
+  {
+    should: 'Should mirror property value: -webkit-filter and backdrop-filter drop-shadow',
+    expected: 'div { -webkit-filter: drop-shadow(-2px 4px red); backdrop-filter: drop-shadow(-2px 4px red); }',
+    input: 'div { -webkit-filter: drop-shadow(2px 4px red); backdrop-filter: drop-shadow(2px 4px red); }',
+    reversable: true
+  },
+  {
+    should: 'Should mirror only the x offset in IE shadow filters',
+    expected: 'div { filter: progid:DXImageTransform.Microsoft.DropShadow(OffY=3, OffX=-2) progid:DXImageTransform.Microsoft.Shadow(Strength=4, Direction=135); }',
+    input: 'div { filter: progid:DXImageTransform.Microsoft.DropShadow(OffY=3, OffX=2) progid:DXImageTransform.Microsoft.Shadow(Strength=4, Direction=135); }',
+    reversable: true
+  },
+  {
+    should: 'Should not mirror property value with var: filter drop-shadow',
+    expected: 'div { filter: drop-shadow(var(--a) 4px red); }',
+    input: 'div { filter: drop-shadow(var(--a) 4px red); }',
+    reversable: true
+  },
   ...[
     'border-image-width',
     'border-image-outset',

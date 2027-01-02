@@ -80,6 +80,24 @@ module.exports = [
     reversable: true
   },
   {
+    should: 'Should mirror property value: cursor e',
+    expected: 'div { cursor:w-resize; }',
+    input: 'div { cursor:e-resize; }',
+    reversable: true
+  },
+  {
+    should: 'Should mirror property value: cursor e in a fallback list',
+    expected: 'div { cursor:url(grab.cur), w-resize; }',
+    input: 'div { cursor:url(grab.cur), e-resize; }',
+    reversable: true
+  },
+  {
+    should: 'Should keep property value as is: cursor n, s, col and row',
+    expected: 'div { cursor:n-resize; } p { cursor:s-resize; } a { cursor:col-resize; } b { cursor:row-resize; }',
+    input: 'div { cursor:n-resize; } p { cursor:s-resize; } a { cursor:col-resize; } b { cursor:row-resize; }',
+    reversable: false
+  },
+  {
     should: 'Should keep property value as is: cursor ew',
     expected: 'div { cursor:ew-resize; }',
     input: 'div { cursor:ew-resize; }',
@@ -123,5 +141,17 @@ module.exports = [
     expected: 'div { box-shadow: clamp(1px, 2vw, 3px) 5px red; }',
     input: 'div { box-shadow: clamp(1px, 2vw, 3px) 5px red; }',
     reversable: true
+  },
+  {
+    should: 'Should mirror property names: will-change',
+    expected: 'div { will-change:right, transform, margin-left; }',
+    input: 'div { will-change:left, transform, margin-right; }',
+    reversable: true
+  },
+  {
+    should: 'Should mirror functions in uppercase',
+    expected: 'div { translate: CALC(-1*(1px + 2%)) 1px; box-shadow: VAR(--x) 1px red; background-position: CALC(100% - (1px + 2%)) 5px; }',
+    input: 'div { translate: CALC(1px + 2%) 1px; box-shadow: VAR(--x) 1px red; background-position: CALC(1px + 2%) 5px; }',
+    reversable: false
   }
 ]

@@ -114,6 +114,45 @@ describe('# CLI', () => {
     })
   })
 
+  describe('Exit codes', () => {
+    let dir
+
+    beforeEach(() => {
+      dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rtlcss-'))
+      fs.writeFileSync(path.join(dir, 'a.css'), '.a { float: left; }')
+      fs.writeFileSync(path.join(dir, 'bad.css'), '.a { float: left;')
+      fs.mkdirSync(path.join(dir, 'x.css.d'))
+      fs.writeFileSync(path.join(dir, 'x.css.d/a.css'), '.a { float: left; }')
+      fs.mkdirSync(path.join(dir, 'broken'))
+      fs.writeFileSync(path.join(dir, 'broken/a.css'), '.a { float: left; }')
+      fs.writeFileSync(path.join(dir, 'broken/.rtlcssrc'), '{')
+    })
+
+    // fs.rmSync needs Node 14.14
+    afterEach(() => (fs.rmSync || fs.rmdirSync)(dir, { recursive: true }))
+
+    const cases = [
+      ['0 for a converted file', 0, ['a.css']],
+      ['0 for a file in a folder with .css in its name', 0, ['x.css.d/a.css']],
+      ['1 for an unknown flag', 1, ['--unknown']],
+      ['1 for -d without a folder', 1, ['-d']],
+      ['1 for a broken config file', 1, ['broken/a.css']],
+      ['2 for a syntax error', 2, ['bad.css']],
+      ['2 for a missing source file', 2, ['missing.css']],
+      ['2 for a missing source folder', 2, ['-d', 'missing']],
+      ['2 for a folder without -d', 2, ['.']],
+      ['2 for a missing output folder', 2, ['a.css', 'missing/a.css']]
+    ]
+    for (const [should, expected, args] of cases) {
+      it(`Should exit with ${should}`, (done) => {
+        spawn('node', [path.resolve(bin), ...args], { cwd: dir }).on('close', (code) => {
+          assert.equal(code, expected)
+          done()
+        })
+      })
+    }
+  })
+
   describe('JavaScript config', () => {
     const config = `module.exports = {
       options: { autoRename: true },
@@ -144,6 +183,32 @@ describe('# CLI', () => {
           assert.equal(output, '.a { float: right; color: blue } .right { top: 0 } .post { top: 0 }')
           done()
         })
+      })
+
+      it(`Should find ${name} without --config`, (done) => {
+        fs.writeFileSync(path.join(dir, name), config)
+        assertFound('.a { float: right; color: blue } .right { top: 0 } .post { top: 0 }', done)
+      })
+    }
+
+    it('Should find a JavaScript config in a parent folder', (done) => {
+      fs.writeFileSync(path.join(dir, 'rtlcss.config.cjs'), config)
+      fs.mkdirSync(path.join(dir, 'css'))
+      fs.renameSync(path.join(dir, 'a.css'), path.join(dir, 'css', 'a.css'))
+      assertFound('.a { float: right; color: blue } .right { top: 0 } .post { top: 0 }', done, 'css')
+    })
+
+    it('Should prefer a JSON config', (done) => {
+      fs.writeFileSync(path.join(dir, 'rtlcss.config.cjs'), config)
+      fs.writeFileSync(path.join(dir, '.rtlcssrc'), '{ "options": { "autoRename": false } }')
+      assertFound('.a { float: right; color: red } .left { top: 0 }', done)
+    })
+
+    function assertFound (expected, done, folder = '') {
+      runCommand('node', [bin, path.join(dir, folder, 'a.css'), '--silent'], (err) => {
+        if (err) throw new Error(err)
+        assert.equal(fs.readFileSync(path.join(dir, folder, 'a.rtl.css'), 'utf-8'), expected)
+        done()
       })
     }
   })

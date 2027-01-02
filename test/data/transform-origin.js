@@ -174,5 +174,24 @@ module.exports = [
     expected: 'div { transform-origin:bottom left 10%; }',
     input: 'div { transform-origin:bottom right 10%; }',
     reversable: true
+  },
+  {
+    should: 'Should not mirror the vertical origin',
+    expected: 'div { -webkit-transform-origin-y: 20%; }',
+    input: 'div { -webkit-transform-origin-y: 20%; }',
+    reversable: true
+  },
+  {
+    should: 'Should mirror the horizontal origin',
+    expected: 'div { -webkit-transform-origin-x: 80%; }',
+    input: 'div { -webkit-transform-origin-x: 20%; }',
+    reversable: true
+  },
+  {
+    should: 'Should mirror origin expressed in newer or uppercase units (useCalc: true)',
+    expected: 'div { transform-origin: calc(100% - 10lh) 20px; } span { transform-origin: calc(100% - 10PX) 20px; }',
+    input: 'div { transform-origin: 10lh 20px; } span { transform-origin: 10PX 20px; }',
+    reversable: false,
+    options: { useCalc: true }
   }
 ]

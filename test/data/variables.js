@@ -33,5 +33,23 @@ module.exports = [
     input: ':root {--brightest: 10px}',
     reversable: true,
     options: { aliases: { '--brightest': 'right' } }
+  },
+  {
+    should: 'Should keep the name of a variable (transition)',
+    expected: 'div { transition: margin-right 0s var(--toast-right-delay), --panel-left 1s; }',
+    input: 'div { transition: margin-left 0s var(--toast-right-delay), --panel-left 1s; }',
+    reversable: true
+  },
+  {
+    should: 'Should keep the name of a variable, and flip its fallback',
+    expected: 'div { float: var(--float-left, right); direction: var(--ltr, rtl); }',
+    input: 'div { float: var(--float-left, left); direction: var(--ltr, ltr); }',
+    reversable: true
+  },
+  {
+    should: 'Should not take the name of a variable for a keyword (transform-origin)',
+    expected: 'div { transform-origin: 80% var(--right-y); }',
+    input: 'div { transform-origin: 20% var(--right-y); }',
+    reversable: true
   }
 ]

@@ -22,7 +22,7 @@ Option           Description
 -e,--ext         Used with -d option to set the output files extension.
                  Default: ".rtl.css".
 -x,--exclude     Used with -d option to skip files having the output files extension.
--s,--silent      Silent mode, no warnings or errors are printed.
+-s,--silent      Silent mode, only errors are printed (to stderr).
 
 *If no destination is specified, output will be written to the same input folder as {source}.rtl.{ext}
 `
@@ -49,6 +49,8 @@ function printInfo (...args) {
 }
 
 function printError (...args) {
+  // a printed error never exits as a success
+  currentErrorcode = currentErrorcode || ErrorCodes.ProcessingError
   args.forEach(a => console.error(picocolors.red(a)))
 }
 
@@ -133,7 +135,7 @@ function walk (dir, done) {
             // compute output directory
             const relativePath = path.relative(input, file).split(path.sep)
             relativePath.pop()
-            relativePath.push(path.basename(file).replace('.css', ext))
+            relativePath.push(path.basename(file, '.css') + ext)
 
             // set rtl filename
             const rtlFile = path.join(output, relativePath.join(path.sep))
@@ -222,10 +224,15 @@ function main () {
     }
   }
 
-  if (!directory && !input) {
+  if (!input) {
     printError('rtlcss: no input file\n')
     printHelp()
     currentErrorcode = ErrorCodes.ArgumentError
+    return
+  }
+
+  if (input !== '-' && !fs.existsSync(input)) {
+    printError(`rtlcss: no such file or directory. ${input}`)
     return
   }
 
@@ -236,13 +243,14 @@ function main () {
     } catch (error) {
       printError(`rtlcss: invalid config file. ${error}`)
       currentErrorcode = ErrorCodes.ArgumentError
+      return
     }
   }
 
   if (!output && input !== '-') {
     if (directory !== true) {
-      const extension = path.extname(input)
-      output = extension ? input.replace(extension, `.rtl${extension}`) : `${input}.rtl`
+      const { dir, name, ext } = path.parse(input)
+      output = path.join(dir, `${name}.rtl${ext}`)
     } else {
       output = input
     }

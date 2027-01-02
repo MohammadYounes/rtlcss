@@ -13,6 +13,7 @@ const tests = {
   '# Object Position:': require('./data/object-position.js'),
   '# Mask:': require('./data/mask.js'),
   '# Images:': require('./data/images.js'),
+  '# Shapes:': require('./data/shapes.js'),
   '# Properties:': require('./data/properties.js'),
   '# Values:': require('./data/values.js'),
   '# Values (N Value Syntax):': require('./data/values-n-syntax.js'),
@@ -20,6 +21,7 @@ const tests = {
   '# Transform Origin:': require('./data/transform-origin.js'),
   '# Perspective Origin:': require('./data/perspective-origin.js'),
   '# Translate and Rotate:': require('./data/translate-rotate.js'),
+  '# Anchor Positioning:': require('./data/anchor-positioning.js'),
   '# RTLCSS (Options):': require('./data/rtlcss-options.js'),
   '# RTLCSS (Directives):': require('./data/rtlcss-directives.js'),
   '# RTLCSS (String Map):': require('./data/rtlcss-stringMap.js'),
@@ -134,6 +136,12 @@ describe('# Consecutive runs:', () => {
     assert.equal(run(processor, '.right { color: red; }'), '.right { color: red; }')
   })
 
+  it('Should warn only about selectors without a pair (autoRenameStrict)', () => {
+    const processor = postcss([rtlcss({ autoRename: true, autoRenameStrict: true })])
+    const { root, messages } = processor.process('.a { top: 0; } .left { top: 0; } .right { top: 0; } .to-left { top: 0; }', { from: undefined })
+    assert.deepEqual(messages.map(({ node }) => node), [root.last])
+  })
+
   it('Should not flip the same root twice', () => {
     const processor = postcss([rtlcss()])
     const { root } = processor.process('.a { float: left; }', { from: undefined })
@@ -148,5 +156,15 @@ describe('# Consecutive runs:', () => {
       '.b { float: left; }'
     ].map((input) => processor.process(input, { from: undefined })))
     assert.equal(results[1].css, '.b { float: right; }')
+  })
+
+  it('Should keep the options of parallel runs apart', async () => {
+    const slow = { postcssPlugin: 'slow', Declaration: () => new Promise((resolve) => setTimeout(resolve, 5)) }
+    const input = '.a { transform-origin: 1px; } .b { transform-origin: 2px; }'
+    const useCalc = `/*rtl:begin:options:{"useCalc":true}*/ ${input} /*rtl:end:options*/ .c { transform-origin: 3px; }`
+    const results = await Promise.all([useCalc, input, useCalc]
+      .map((input) => postcss([rtlcss(), slow]).process(input, { from: undefined })))
+    const expected = '.a { transform-origin: calc(100% - 1px); } .b { transform-origin: calc(100% - 2px); } .c { transform-origin: 3px; }'
+    assert.deepEqual(results.map(({ css }) => css.trim()), [expected, input, expected])
   })
 })

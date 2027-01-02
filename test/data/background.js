@@ -8,6 +8,12 @@ module.exports = [
     reversable: false
   },
   {
+    should: 'Should mirror shorthand position keywords regardless of case',
+    expected: '.banner { background: top left / 20px 30px no-repeat; }',
+    input: '.banner { background: top Right / 20px 30px no-repeat; }',
+    reversable: false
+  },
+  {
     should: 'Should complement percentage horizontal position',
     expected: '.banner { background: 81% top url(topbanner.png) #00D repeat-y fixed; }',
     input: '.banner { background: 19% top url(topbanner.png) #00D repeat-y fixed; }',
@@ -44,63 +50,69 @@ module.exports = [
     reversable: false
   },
   {
+    should: 'Should mirror horizontal position expressed in length unit (vertical keyword)',
+    expected: '.banner { background: url(topbanner.png) right 20px top 50% / 30px no-repeat, url(topbanner.png) right 10px top 100%; }',
+    input: '.banner { background: url(topbanner.png) 20px center / 30px no-repeat, url(topbanner.png) 10px bottom; }',
+    reversable: false
+  },
+  {
     should: 'Should not process string map in url (default)',
-    expected: '.banner { background: 10px top url(ltr-top-right-banner.png) #00D repeat-y fixed; }',
-    input: '.banner { background: 10px top url(ltr-top-right-banner.png) #00D repeat-y fixed; }',
+    expected: '.banner { background: center top url(ltr-top-right-banner.png) #00D repeat-y fixed; }',
+    input: '.banner { background: center top url(ltr-top-right-banner.png) #00D repeat-y fixed; }',
     reversable: true
   },
   {
     should: 'Should process string map in url (processUrls:true)',
-    expected: '.banner { background: 10px top url(rtl-top-left-banner.png) #00D repeat-y fixed; }',
-    input: '.banner { background: 10px top url(ltr-top-right-banner.png) #00D repeat-y fixed; }',
+    expected: '.banner { background: center top url(rtl-top-left-banner.png) #00D repeat-y fixed; }',
+    input: '.banner { background: center top url(ltr-top-right-banner.png) #00D repeat-y fixed; }',
     reversable: true,
     options: { processUrls: true }
   },
   {
     should: 'Should process string map in url (processUrls:{decl:true})',
-    expected: '.banner { background: 10px top url(rtl-top-left-banner.png) #00D repeat-y fixed; }',
-    input: '.banner { background: 10px top url(ltr-top-right-banner.png) #00D repeat-y fixed; }',
+    expected: '.banner { background: center top url(rtl-top-left-banner.png) #00D repeat-y fixed; }',
+    input: '.banner { background: center top url(ltr-top-right-banner.png) #00D repeat-y fixed; }',
     reversable: true,
     options: { processUrls: { decl: true } }
   },
   {
     should: 'Should not process string map in url (processUrls:{atrule:true})',
-    expected: '.banner { background: 10px top url(ltr-top-right-banner.png) #00D repeat-y fixed; }',
-    input: '.banner { background: 10px top url(ltr-top-right-banner.png) #00D repeat-y fixed; }',
+    expected: '.banner { background: center top url(ltr-top-right-banner.png) #00D repeat-y fixed; }',
+    input: '.banner { background: center top url(ltr-top-right-banner.png) #00D repeat-y fixed; }',
     reversable: true,
     options: { processUrls: { atrule: true } }
   },
   {
     should: 'Should not process string map in data url (processUrls:true)',
-    expected: '.banner { background: 10px top url(data:image/svg+xml;base64,ltr) #00D repeat-y fixed; }',
-    input: '.banner { background: 10px top url(data:image/svg+xml;base64,ltr) #00D repeat-y fixed; }',
+    expected: '.banner { background: center top url(data:image/svg+xml;base64,ltr) #00D repeat-y fixed; }',
+    input: '.banner { background: center top url(data:image/svg+xml;base64,ltr) #00D repeat-y fixed; }',
     reversable: true,
     options: { processUrls: true }
   },
   {
     should: 'Should not process string map in data url (processUrls:{decl:true})',
-    expected: '.banner { background: 10px top url("data:image/jpeg;base64,something/rtl/something") #00D repeat-y fixed; }',
-    input: '.banner { background: 10px top url("data:image/jpeg;base64,something/rtl/something") #00D repeat-y fixed; }',
+    expected: '.banner { background: center top url("data:image/jpeg;base64,something/rtl/something") #00D repeat-y fixed; }',
+    input: '.banner { background: center top url("data:image/jpeg;base64,something/rtl/something") #00D repeat-y fixed; }',
     reversable: true,
     options: { processUrls: { decl: true } }
   },
   {
     should: 'Should not process string map in data url (processUrls:{decl:true},greedy:true)',
-    expected: ".banner { background: 10px top url('data:image/png;base64,somethingltrsomething') #00D repeat-y fixed; }",
-    input: ".banner { background: 10px top url('data:image/png;base64,somethingltrsomething') #00D repeat-y fixed; }",
+    expected: ".banner { background: center top url('data:image/png;base64,somethingltrsomething') #00D repeat-y fixed; }",
+    input: ".banner { background: center top url('data:image/png;base64,somethingltrsomething') #00D repeat-y fixed; }",
     reversable: true,
     options: { processUrls: { decl: true }, greedy: true }
   },
   {
     should: 'Should not swap bright:bleft, ultra:urtla',
-    expected: '.banner { background: 10px top url(ultra/bright.png) #00D repeat-y fixed; }',
-    input: '.banner { background: 10px top url(ultra/bright.png) #00D repeat-y fixed; }',
+    expected: '.banner { background: center top url(ultra/bright.png) #00D repeat-y fixed; }',
+    input: '.banner { background: center top url(ultra/bright.png) #00D repeat-y fixed; }',
     reversable: true
   },
   {
     should: 'Should swap bright:bleft, ultra:urtla (processUrls: true, greedy)',
-    expected: '.banner { background: 10px top url(urtla/bleft.png) #00D repeat-y fixed; }',
-    input: '.banner { background: 10px top url(ultra/bright.png) #00D repeat-y fixed; }',
+    expected: '.banner { background: center top url(urtla/bleft.png) #00D repeat-y fixed; }',
+    input: '.banner { background: center top url(ultra/bright.png) #00D repeat-y fixed; }',
     reversable: true,
     options: { processUrls: true, greedy: true }
   },
