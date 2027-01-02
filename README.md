@@ -10,23 +10,45 @@
 
 [![js-standard-style](https://img.shields.io/badge/code%20style-standard-blue)](https://standardjs.com/)
 [![editor](https://img.shields.io/badge/editor-vscode-blue)](https://code.visualstudio.com/)
-[![Twitter](https://img.shields.io/badge/follow-%40rtlcss-blue)](https://twitter.com/rtlcss)
+[![X](https://img.shields.io/badge/follow-%40rtlcss-blue)](https://x.com/rtlcss)
 
-RTLCSS is a framework for converting Left-To-Right (LTR) Cascading Style Sheets(CSS) to Right-To-Left (RTL).
+RTLCSS is a framework for converting left-to-right (LTR) CSS into right-to-left (RTL) CSS.
+
+```sh
+npm install --save-dev rtlcss
+npx rtlcss styles.css # writes styles.rtl.css
+```
+
+```css
+/* styles.css */
+.card {
+  float: left;
+  padding: 8px 16px 8px 4px;
+}
+
+/* styles.rtl.css */
+.card {
+  float: right;
+  padding: 8px 4px 8px 16px;
+}
+```
 
 ## Documentation
 
-Visit <https://rtlcss.com/learn/>
+Visit <https://rtlcss.com/docs/>
 
-Using RTLCSS with Vite, React, Vue, Next.js, Tailwind CSS or Laravel? See [Using RTLCSS with Frameworks and Build Tools](docs/using-with-frameworks.md).
+There are recipes for [build tools](https://rtlcss.com/docs/recipes/build-tools/), [preprocessors](https://rtlcss.com/docs/recipes/preprocessors/), [style loading](https://rtlcss.com/docs/recipes/style-loading/), [webpack](https://rtlcss.com/docs/recipes/webpack-plugin/) and [Vite](https://rtlcss.com/docs/recipes/vite-plugin/).
 
-## Playground
+Community contributed: [Using RTLCSS with Frameworks and Build Tools](docs/using-with-frameworks.md), for React, Vue, Next.js, Tailwind CSS and Laravel.
 
-Visit <https://rtlcss.com/playground/>
+## Try it online
+
+- [RTLCSS Online](https://rtlcss.com/playground/): convert CSS in the browser, with every option.
+- [Playground](https://rtlcss.com/playground/html/): see your page in both directions, side by side.
 
 ## Bugs and Issues
 
-Have a bug or a feature request? please feel free to [open a new issue](https://github.com/MohammadYounes/rtlcss/issues/new).
+Have a bug or a feature request? [Open a new issue](https://github.com/MohammadYounes/rtlcss/issues/new).
 
 ## Release Notes
 
@@ -34,4 +56,4 @@ To view changes in recent versions, see the [CHANGELOG](CHANGELOG.md).
 
 ## Support
 
-RTLCSS is saving you and your team a tremendous amount of time and effort? [Buy Me a Coffee ☕](https://www.paypal.me/MohammadYounes)
+Is RTLCSS saving you and your team time and effort? [Buy Me a Coffee ☕](https://www.paypal.me/MohammadYounes)
