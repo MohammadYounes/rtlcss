@@ -93,6 +93,12 @@ describe('# Consecutive runs:', () => {
     assert.equal(run(processor, '.right { color: red; }'), '.right { color: red; }')
   })
 
+  it('Should warn only about selectors without a pair (autoRenameStrict)', () => {
+    const processor = postcss([rtlcss({ autoRename: true, autoRenameStrict: true })])
+    const { root, messages } = processor.process('.a { top: 0; } .left { top: 0; } .right { top: 0; } .to-left { top: 0; }', { from: undefined })
+    assert.deepEqual(messages.map(({ node }) => node), [root.last])
+  })
+
   it('Should not flip the same root twice', () => {
     const processor = postcss([rtlcss()])
     const { root } = processor.process('.a { float: left; }', { from: undefined })
