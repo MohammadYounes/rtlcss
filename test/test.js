@@ -114,4 +114,14 @@ describe('# Consecutive runs:', () => {
     ].map((input) => processor.process(input, { from: undefined })))
     assert.equal(results[1].css, '.b { float: right; }')
   })
+
+  it('Should keep the options of parallel runs apart', async () => {
+    const slow = { postcssPlugin: 'slow', Declaration: () => new Promise((resolve) => setTimeout(resolve, 5)) }
+    const input = '.a { transform-origin: 1px; } .b { transform-origin: 2px; }'
+    const useCalc = `/*rtl:begin:options:{"useCalc":true}*/ ${input} /*rtl:end:options*/ .c { transform-origin: 3px; }`
+    const results = await Promise.all([useCalc, input, useCalc]
+      .map((input) => postcss([rtlcss(), slow]).process(input, { from: undefined })))
+    const expected = '.a { transform-origin: calc(100% - 1px); } .b { transform-origin: calc(100% - 2px); } .c { transform-origin: 3px; }'
+    assert.deepEqual(results.map(({ css }) => css.trim()), [expected, input, expected])
+  })
 })
