@@ -1,5 +1,37 @@
 # RTLCSS Changelog
 
+## 4.7.0 - 1 Jan. 2027
+
+- Support `drop-shadow()` in `filter`, `-webkit-filter` and `backdrop-filter`, and the x offset of the old IE `DropShadow()` filter. **Thanks @danielmadii**
+- Support `anchor()` in `left`, `right` and `inset`, `position-area` and `position-try`. **Thanks @leoschifrin**
+- Support `@page :left`, `@page :right` and margin boxes such as `@top-left`, which now change sides together with their margins.
+- Support property names in `will-change`.
+- CLI: Find `rtlcss.config.cjs` and `rtlcss.config.js` without `-c,--config`.
+- CLI: Fix exit code `0` when the source is missing, is a folder without `-d`, or the output can't be written. A build that failed unnoticed will now stop.
+- CLI: Fix the output path when a folder name contains the file extension (`x.css.d/app.css`), `-d` without a folder exiting with `0`, files being converted after an invalid config file was found, and a missing source reported as an invalid config file.
+- CLI: Correct the help text of `-s,--silent`: errors are still printed.
+- Security: Fix `options` and `config` directives clearing the `blacklist`, which let a blacklisted `config` directive run. The blacklist can no longer be set from a comment.
+- Fix the `post` hook not running after a self-closing `options` or `config` directive.
+- Fix files converted in parallel sharing options, such as `useCalc` and the string maps.
+- Fix `polygon()` ignoring `useCalc`: one with a length, or a function such as `var()`, is now flipped only when `useCalc` is on.
+- Fix position keywords in uppercase, such as `background-position: TOP RIGHT`, not being flipped. **Thanks @Klimptoon**
+- Fix functions in uppercase, such as `CALC()` and `VAR()`, making the vertical value flip.
+- Fix `rotate` around the x axis being negated when the axis is uppercase. (Closes [#392](https://github.com/MohammadYounes/rtlcss/issues/392))
+- Fix numbers with a plus sign, such as `translateX(+10px)`, becoming invalid. **Thanks @dchaudhari7177**
+- Fix long decimals in flipped percentages, such as `64.1%` becoming `35.900000000000006%`. **Thanks @dchaudhari7177**
+- Fix `e-resize` and `w-resize` cursors not being flipped. **Thanks @danielmadii**
+- Fix `matrix3d()` keeping the signs of its x-z terms. **Thanks @juno-kyojin**
+- Fix a length position followed by `top`, `center` or `bottom`, such as `15px center`, not being flipped. **Thanks @Claniel**
+- Fix gradient positions written as `0`, a length or `calc()`, such as `radial-gradient(at 20px 30px, …)`. **Thanks @wahidrizka**
+- Fix an angle in a color stop, or a color space with a number in its name (`in display-p3 45deg`), making the wrong number of a gradient negative.
+- Fix gradients with an angle in `calc()`, and angles in prefixed gradients (`-webkit-linear-gradient(45deg, …)` is now `135deg`).
+- Fix `-webkit-transform-origin-y`, `-webkit-transform-origin-z` and `-webkit-perspective-origin-y` being flipped like the horizontal value.
+- Fix lengths in newer units, such as `10cqw`, `10dvw` and `10lh`, breaking the value in background and mask positions, and with `useCalc` in `transform-origin` and `perspective-origin`.
+- Fix variable names with a direction in them, such as `var(--toast-right-delay)`, being changed in `transition`, `float`, `text-align`, `transform-origin` and others.
+- Fix `env(safe-area-inset-left)` and `env(safe-area-inset-right)` not changing sides in properties that do not flip, such as `width`, and variables with that name being changed.
+- Fix ids that start like a hex color, such as `url(#fade-left)`, being changed with `processUrls`.
+- Fix `autoRenameStrict` renaming only one rule when a selector appears more than once, and warning about selectors that were renamed or have nothing to rename.
+
 ## 4.6.0 - 26 Dec. 2026
 
 - Support images in `list-style`, `border-image`, `mask-border` and `shape-outside` (and their image, source and `-webkit-` versions): gradients are flipped, and URLs are processed when `processUrls` is on.
