@@ -47,7 +47,7 @@ This flips every stylesheet that goes through Vite, including CSS Modules and th
 
 > When `css.postcss` is set in `vite.config.js`, Vite does not read `postcss.config.js`. If you already have a `postcss.config.js`, add `rtlcss()` to its `plugins` array instead.
 
-To pass [options](https://rtlcss.com/learn/usage-guide/options/), give them to `rtlcss()`, for example `rtlcss({ autoRename: true })`.
+To pass [options](https://rtlcss.com/docs/options/), give them to `rtlcss()`, for example `rtlcss({ autoRename: true })`.
 
 ### LTR and RTL
 
@@ -110,7 +110,7 @@ const config = {
 export default config
 ```
 
-Put RTLCSS [options](https://rtlcss.com/learn/usage-guide/options/) inside the object, for example `rtlcss: { autoRename: true }`. This works with both Turbopack and webpack builds, and flips global CSS and CSS Modules. Restart the dev server after changing this file.
+Put RTLCSS [options](https://rtlcss.com/docs/options/) inside the object, for example `rtlcss: { autoRename: true }`. This works with both Turbopack and webpack builds, and flips global CSS and CSS Modules. Restart the dev server after changing this file.
 
 This is the RTL only setup. Next.js builds the stylesheets for each route itself, so it has no simple way to emit a second RTL copy. For a site with both directions, use CSS logical properties (such as `margin-inline-start`) where you can, or a plugin that writes both directions into one stylesheet, such as [postcss-rtlcss](https://github.com/elchininet/postcss-rtlcss), which is built on RTLCSS.
 
@@ -148,7 +148,7 @@ Things to know when you use the two together:
 - Physical utilities are flipped: `ml-4`, `pl-3`, `left-0`, `text-left`, `float-left`, `rounded-l-lg` and `border-l-2` become their right-hand versions.
 - Logical utilities such as `ms-4`, `ps-3` and `start-0` are left as they are, because they already follow the page direction.
 - Don't use the `rtl:` and `ltr:` variants together with RTLCSS. RTLCSS flips them too, so `rtl:mr-8` ends up as `margin-left` on RTL pages.
-- Some utilities keep their direction in a CSS variable, which RTLCSS does not change by default. `translate-x-*` and `bg-linear-to-r` are two examples. Use the [`aliases`](https://rtlcss.com/learn/usage-guide/aliases/) option to flip them:
+- Some utilities keep their direction in a CSS variable, which RTLCSS does not change by default. `translate-x-*` and `bg-linear-to-r` are two examples. Use the [`aliases`](https://rtlcss.com/docs/aliases/) option to flip them:
 
   ```js
   rtlcss({
