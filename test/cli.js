@@ -121,6 +121,11 @@ describe('# CLI', () => {
       dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rtlcss-'))
       fs.writeFileSync(path.join(dir, 'a.css'), '.a { float: left; }')
       fs.writeFileSync(path.join(dir, 'bad.css'), '.a { float: left;')
+      fs.mkdirSync(path.join(dir, 'x.css.d'))
+      fs.writeFileSync(path.join(dir, 'x.css.d/a.css'), '.a { float: left; }')
+      fs.mkdirSync(path.join(dir, 'broken'))
+      fs.writeFileSync(path.join(dir, 'broken/a.css'), '.a { float: left; }')
+      fs.writeFileSync(path.join(dir, 'broken/.rtlcssrc'), '{')
     })
 
     // fs.rmSync needs Node 14.14
@@ -128,9 +133,13 @@ describe('# CLI', () => {
 
     const cases = [
       ['0 for a converted file', 0, ['a.css']],
+      ['0 for a file in a folder with .css in its name', 0, ['x.css.d/a.css']],
       ['1 for an unknown flag', 1, ['--unknown']],
+      ['1 for -d without a folder', 1, ['-d']],
+      ['1 for a broken config file', 1, ['broken/a.css']],
       ['2 for a syntax error', 2, ['bad.css']],
       ['2 for a missing source file', 2, ['missing.css']],
+      ['2 for a missing source folder', 2, ['-d', 'missing']],
       ['2 for a folder without -d', 2, ['.']],
       ['2 for a missing output folder', 2, ['a.css', 'missing/a.css']]
     ]

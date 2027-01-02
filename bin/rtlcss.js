@@ -135,7 +135,7 @@ function walk (dir, done) {
             // compute output directory
             const relativePath = path.relative(input, file).split(path.sep)
             relativePath.pop()
-            relativePath.push(path.basename(file).replace('.css', ext))
+            relativePath.push(path.basename(file, '.css') + ext)
 
             // set rtl filename
             const rtlFile = path.join(output, relativePath.join(path.sep))
@@ -224,10 +224,15 @@ function main () {
     }
   }
 
-  if (!directory && !input) {
+  if (!input) {
     printError('rtlcss: no input file\n')
     printHelp()
     currentErrorcode = ErrorCodes.ArgumentError
+    return
+  }
+
+  if (input !== '-' && !fs.existsSync(input)) {
+    printError(`rtlcss: no such file or directory. ${input}`)
     return
   }
 
@@ -238,13 +243,14 @@ function main () {
     } catch (error) {
       printError(`rtlcss: invalid config file. ${error}`)
       currentErrorcode = ErrorCodes.ArgumentError
+      return
     }
   }
 
   if (!output && input !== '-') {
     if (directory !== true) {
-      const extension = path.extname(input)
-      output = extension ? input.replace(extension, `.rtl${extension}`) : `${input}.rtl`
+      const { dir, name, ext } = path.parse(input)
+      output = path.join(dir, `${name}.rtl${ext}`)
     } else {
       output = input
     }
